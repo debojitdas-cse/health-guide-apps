@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Women's Health Guide — নারীর স্বাস্থ্য গাইড</title>
+<style>
+:root{--bg:#1B0F1E;--bg2:#241228;--card:#2D1B33;--card2:#37223F;--line:#53355C;--txt:#FDF2F8;--mut:#C4A8C9;--teal:#F9A8D4;--teal2:#EC4899;--amber:#FBBF24;--coral:#FB7185;--green:#86EFAC;--sky:#F0ABFC;--vio:#C4B5FD;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Noto Sans Bengali","Noto Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+button,[role=button],select,summary,input:not([type=checkbox]){min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 110px}
+a{color:var(--teal)}
+/* header */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(27,15,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#DB2777,#A855F7);display:grid;place-items:center;font-size:20px;flex:none}
+.topbar h1{font-size:17px;margin:0;line-height:1.2}.topbar p{margin:0;font-size:12px;color:var(--mut)}
+.prof-chip{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--txt)}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2A0A1E;font-size:14px}
+/* hero */
+.hero{margin:16px 0;border-radius:22px;padding:20px;background:linear-gradient(120deg,#831843,#4A044E 55%,#581C47);border:1px solid #7E2A5E;position:relative;overflow:hidden}
+.hero h2{margin:0 0 6px;font-size:24px;line-height:1.25}.hero p{margin:0;color:#CBD5E1;font-size:14px;line-height:1.6}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#CBD5E1}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+.card h3{margin:0 0 8px;font-size:17px}.card p{color:#CBD5E1;line-height:1.65;font-size:14px}
+.sec-title{font-size:19px;margin:22px 0 4px}.sec-sub{color:var(--mut);font-size:13px;margin:0 0 6px;line-height:1.6}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--teal2);color:#FFF1F2;min-height:44px}
+.btn.amber{background:var(--amber);color:#291A00}.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}.btn.small{padding:7px 12px;min-height:38px;font-size:13px}.btn:disabled{opacity:.45}
+input,select,textarea{width:100%;background:#22102A;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 12px}
+label{font-size:13px;color:var(--mut);display:block;margin:10px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+/* nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#22102A;border-top:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+.bottomnav::-webkit-scrollbar{display:none}
+.bottomnav button{flex:1 0 auto;min-width:64px;background:none;border:0;color:var(--mut);padding:9px 4px 12px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomnav button .ic{font-size:19px}.bottomnav button.on{color:var(--teal)}
+.view{display:none;animation:fade .3s ease}.view.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* family */
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.fam-grid{grid-template-columns:1fr}}
+.fam-card{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--card);text-align:left;width:100%;color:var(--txt)}
+.fam-card .avatar{width:46px;height:46px;font-size:19px;margin-bottom:8px}
+.fam-card b{font-size:16px;display:block}.fam-card span{color:var(--mut);font-size:13px}
+.fam-card.active{outline:2px solid var(--teal)}
+/* body explorer */
+.body-wrap{display:flex;gap:14px;flex-wrap:wrap}
+.body-svg{flex:0 0 190px;margin:0 auto}
+.zone-btns{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px}
+.zone-btn{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;text-align:left;width:100%}
+.zone-btn.on{border-color:var(--teal);background:#4A1030}
+/* problems */
+.prob{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:var(--card);overflow:hidden}
+.prob-head{width:100%;background:none;border:0;color:var(--txt);text-align:left;padding:15px 16px;display:flex;gap:10px;align-items:center}
+.prob-head b{font-size:15px;line-height:1.4}.prob-body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.prob.open .prob-body{display:block}
+.prob-body h4{margin:14px 0 4px;font-size:14px}.prob-body ul{margin:4px 0;padding-left:20px;color:#CBD5E1;font-size:14px;line-height:1.7}
+.redbox{background:#3B1220;border:1px solid #7F1D2E;border-radius:12px;padding:10px 12px;margin-top:10px}.redbox b{color:#FDA4AF}
+/* rings / missions */
+.ring-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:110px;height:110px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring .c b{font-size:20px;display:block}.ring .c span{font-size:11px;color:var(--mut)}
+.mission{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.mission .chk{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:none;color:#fff;font-size:17px;flex:none;display:grid;place-items:center}
+.mission.done .chk{background:var(--teal2);border-color:var(--teal2)}.mission.done b{text-decoration:line-through;color:var(--mut)}
+.mission small{color:var(--mut);display:block}
+/* quiz */
+.qcard{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.qcard .stmt{font-size:19px;line-height:1.5;margin:10px 0 16px}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtns button{border-radius:12px;border:1px solid var(--line);padding:14px;font-weight:800;font-size:16px;color:#fff}
+.lb-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}.lb-row:last-child{border:0}
+.lb-row .pts{margin-left:auto;font-weight:800;color:var(--amber)}
+.winner{background:linear-gradient(120deg,#3B2F0B,#831843);border:1px solid var(--amber);border-radius:16px;padding:14px 16px;margin:12px 0}
+/* tracker */
+.logrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.logrow:last-child{border:0}.logrow span{color:var(--mut)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:8px 16px;font-weight:700}
+.tabs button.on{background:var(--teal2);color:#FFF1F2;border-color:var(--teal2)}
+.myth{border:1px solid var(--line);border-radius:14px;padding:14px;margin:9px 0;background:var(--card)}
+.myth .m{color:var(--coral);font-weight:700}.myth .f{color:var(--green);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:9px 0}
+summary{font-weight:700;padding:10px 0;cursor:pointer}details p,details li{color:#CBD5E1;font-size:14px;line-height:1.7}
+.disclaimer{background:#241A05;border:1px solid #6B4E0B;color:#FDE68A;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;margin:14px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#065F46;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;z-index:60;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.empty{color:var(--mut);text-align:center;padding:22px 10px;font-size:14px;line-height:1.7}
+.progress{height:10px;background:#22102A;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--teal2);border-radius:99px;transition:width .5s}
+
+/* exercise hub */
+.excat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.excat{grid-template-columns:1fr 1fr}}
+.excat button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:14px 10px;text-align:center;font-weight:700}
+.excat button .ic{font-size:26px;display:block;margin-bottom:4px}
+.excat button.on{border-color:var(--teal);background:#4A1030}
+.exrow{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;width:100%;text-align:left;color:var(--txt)}
+.exrow b{display:block;font-size:15px}.exrow small{color:var(--mut);display:block;line-height:1.5}
+.lvl{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;flex:none}
+.bigtime{font-size:64px;font-weight:800;text-align:center;line-height:1.05;font-variant-numeric:tabular-nums}
+.sensorbox{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;margin:10px 0;border:1px solid var(--line);background:#0D1830}
+.langbtn{margin-left:auto;background:var(--card);border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:800;min-height:36px}
+.stepnow{background:#22102A;border:1px solid var(--teal);border-radius:14px;padding:14px;text-align:center;font-size:17px;line-height:1.6;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="topbar-in">
+<div class="logo">🌸</div>
+<div><h1>Women's Health Guide</h1><p>নারীর শরীর • মন • অভ্যাস — সম্পূর্ণ গাইড</p></div>
+<button class="langbtn" id="langBtn" onclick="toggleLang()">বাংলা</button>
+<button class="prof-chip" id="chipBtn" style="margin-left:0" onclick="go('family')"><span class="avatar" id="chipAv">?</span><span id="chipName">প্রোফাইল</span></button>
+</div></header>
+
+<div class="wrap">
+
+<!-- ============ ONBOARD ============ -->
+<section class="view" id="v-onboard">
+<div class="hero"><h2>স্বাগতম! 👋</h2><p>শুরু করতে শুধু তোমার <b>নাম আর বয়স</b> দাও — কোনো পাসওয়ার্ড লাগবে না। পরে Family সেকশনে পরিবারের সবার আলাদা প্রোফাইল বানাতে পারবে, প্রত্যেকের নিজের ড্যাশবোর্ড আর ট্র্যাকিংসহ। সব তথ্য এই ফোনেই সেভ থাকবে।</p></div>
+<div class="card"><h3>তোমার প্রোফাইল বানাও</h3>
+<label>নাম</label><input id="obName" placeholder="যেমন: দেবজিৎ" autocomplete="off"/>
+<label>বয়স (বছর)</label><input id="obAge" type="number" min="10" max="100" placeholder="যেমন: 20"/>
+<label>ওজন (kg) — জলের টার্গেট হিসাবের জন্য, পরে বদলানো যাবে</label><input id="obWt" type="number" min="25" max="200" placeholder="যেমন: 62"/>
+<button class="btn" style="width:100%;margin-top:14px" onclick="createProfile(true)">শুরু করো →</button>
+<p style="font-size:12px;color:var(--mut)">ℹ️ এই অ্যাপ ডাক্তারি পরামর্শের বিকল্প নয় — সাধারণ স্বাস্থ্য তথ্যের জন্য। সমস্যা গুরুতর হলে ডাক্তার দেখাও।</p></div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+<div class="hero"><h2 id="greet">হ্যালো!</h2><p id="heroSub">আজকের ছোট ছোট অভ্যাসই আগামী দিনের সুস্থ শরীর।</p>
+<div class="stats-row">
+<div class="stat"><b id="stPoints">0</b><span id="stPointsL">⭐ মোট পয়েন্ট</span></div>
+<div class="stat"><b id="stStreak">0</b><span id="stStreakL">🔥 দিনের স্ট্রিক</span></div>
+<div class="stat"><b id="stWater">0</b><span id="stWaterL">💧 আজকের জল (ml)</span></div>
+</div></div>
+
+<div class="card"><h3 id="homeMissionH">🎯 আজকের মিশন</h3>
+<div class="ring-row"><div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="48" stroke="#53355C" stroke-width="10" fill="none"/><circle id="ringC" cx="55" cy="55" r="48" stroke="#F472B6" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div class="c"><div><b id="ringPct">0%</b><span id="ringLbl">আজ সম্পূর্ণ</span></div></div></div>
+<div style="flex:1;min-width:180px"><p style="margin:0" id="homeMissionP">৪টা মিশন শেষ করলেই <b style="color:var(--amber)">+40 পয়েন্ট</b> আর স্ট্রিক বাড়বে। বিস্তারিত Game Zone-এ।</p><button class="btn amber small" style="margin-top:10px" id="homeGameBtn" onclick="go('game')">🎮 Game Zone-এ যাও</button></div></div>
+<div id="homeMissions"></div></div>
+
+<div class="card"><h3>⚡ দ্রুত যাও</h3>
+<div class="grid2">
+<button class="btn ghost" onclick="go('body')">🧍 শরীরের ম্যাপ — জায়গা ধরে সমস্যা</button>
+<button class="btn ghost" onclick="go('problems')">📚 ১৭টি সমস্যার লাইব্রেরি</button>
+<button class="btn ghost" onclick="go('tracker')">📈 ওজন • ঘুম • জল ট্র্যাকার</button>
+<button class="btn ghost" onclick="go('tracker')">🌸 Period Tracker — চক্র ও পরের পিরিয়ডের অনুমান</button>
+<button class="btn ghost" onclick="go('exercise')">🏋️ Exercise Hub — Cardio • Zumba • Yoga • Meditation</button>
+<button class="btn ghost" id="qgLearn" onclick="go('learn')">🎓 Myth vs Fact • বয়স গাইড</button>
+</div></div>
+<div class="disclaimer">⚕️ <b>মনে রাখো:</b> এই অ্যাপের তথ্য সাধারণ শিক্ষার জন্য, রোগ নির্ণয় বা চিকিৎসা নয়। লাল-পতাকা (red flag) লক্ষণ দেখলে দেরি না করে ডাক্তার দেখাও।</div>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section class="view" id="v-family">
+<h2 class="sec-title">👨‍👩‍👧 Family — পরিবারের প্রোফাইল</h2>
+<p class="sec-sub">একটা অ্যাকাউন্টেই সবার আলাদা প্রোফাইল। যার কার্ডে ট্যাপ করবে, তার ড্যাশবোর্ড, তার ট্র্যাকিং, তার পয়েন্ট খুলবে।</p>
+<div class="fam-grid" id="famGrid"></div>
+<div class="card"><h3>➕ নতুন সদস্য যোগ করো</h3>
+<label>নাম</label><input id="fmName" placeholder="যেমন: মা / বোন / মেয়ে"/>
+<label>বয়স (বছর)</label><input id="fmAge" type="number" min="5" max="110" placeholder="যেমন: 48"/>
+<label>ওজন (kg) — ঐচ্ছিক</label><input id="fmWt" type="number" min="20" max="200" placeholder="যেমন: 70"/>
+<button class="btn" style="width:100%;margin-top:12px" onclick="createProfile(false)">সদস্য যোগ করো</button></div>
+<div class="card"><h3>⚙️ বর্তমান প্রোফাইল</h3><div id="curProfBox"></div>
+<label>ওজন আপডেট করো (kg) — জলের টার্গেট বদলাবে</label>
+<div style="display:flex;gap:8px"><input id="updWt" type="number" min="20" max="200" placeholder="kg"/><button class="btn small" onclick="updateWeight()">সেভ</button></div>
+<button class="btn ghost small" id="delBtn" style="margin-top:14px;color:#FDA4AF" onclick="deleteProfile()">🗑 এই প্রোফাইল মুছে ফেলো</button><p id="delHint" style="font-size:12px;color:#FDA4AF;display:none">সত্যিই মুছতে চাইলে বোতামটা আবার ট্যাপ করো — প্রোফাইলের সব লগ মুছে যাবে।</p></div>
+</section>
+
+<!-- ============ BODY ============ -->
+<section class="view" id="v-body">
+<h2 class="sec-title">🧍 Body Explorer — শরীরের ম্যাপ</h2>
+<p class="sec-sub">শরীরের যে জায়গায় সমস্যা, সেই জোনে ট্যাপ করো — ওই অংশের সব সমস্যা নিচে খুলবে।</p>
+<div class="card"><div class="body-wrap">
+<svg class="body-svg" viewBox="0 0 120 260" aria-label="মানবদেহের চিত্র">
+<circle cx="60" cy="22" r="16" fill="#F0ABFC" opacity=".85"/>
+<rect x="52" y="38" width="16" height="8" rx="3" fill="#64748B"/>
+<path d="M38 50 Q60 42 82 50 L88 110 L76 112 L74 78 L72 150 L70 205 L62 205 L60 155 L58 205 L50 205 L48 150 L46 78 L44 112 L32 110 Z" fill="#F472B6" opacity=".75"/>
+<circle cx="60" cy="95" r="9" fill="#FB7185" opacity=".9"/>
+<circle cx="60" cy="128" r="8" fill="#FBBF24" opacity=".9"/>
+</svg>
+<div class="zone-btns" id="zoneBtns"></div>
+</div></div>
+<div id="zoneProblems"></div>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section class="view" id="v-problems">
+<h2 class="sec-title">📚 Problem Library — সমস্যার লাইব্রেরি</h2>
+<p class="sec-sub">প্রতিটা সমস্যায়: আসল কারণ (বিজ্ঞান), যেটা সত্যিই কাজ করে, যেটা কাজ করে না, আর কখন ডাক্তার জরুরি।</p>
+<input id="probSearch" placeholder="🔍 সমস্যা খোঁজো… যেমন: ব্রণ, ঘুম, চুল" oninput="renderProblems()"/>
+<div id="probList"></div>
+<div class="disclaimer">⚕️ এখানকার remedy ঘরোয়া/জীবনযাত্রা-ভিত্তিক সাধারণ তথ্য। ওষুধের নাম বা ডোজ এখানে দেওয়া হয়নি — ওষুধ লাগলে ডাক্তারের পরামর্শ নাও।</div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section class="view" id="v-game">
+<h2 class="sec-title">🎮 Game Zone</h2>
+<p class="sec-sub">রোজের স্বাস্থ্যকর কাজ = পয়েন্ট। যত জানবে, quiz তত কঠিন হবে। পরিবারের মধ্যে সপ্তাহের সেরা হবে “সপ্তাহের সেরা স্বাস্থ্যবান”।</p>
+
+<div class="card"><h3><span id="gmH">🎯 আজকের ৪ মিশন</span> <span class="pill" style="background:#831843;color:#F9A8D4" id="missionDate"></span></h3><div id="gameMissions"></div>
+<p style="font-size:13px"><span id="wtPre">💧 তোমার জলের টার্গেট:</span> <b id="waterTargetTxt" style="color:var(--sky)"></b> <span id="wtPost">(ওজন × ৩৫ ml হিসাবে)। জল খেয়ে Tracker বা নিচের বোতামে যোগ করো।</span></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="wtAddBtn" onclick="addWater(250)">+250 ml জল 💧</button><button class="btn ghost small" id="wtOpenBtn" onclick="go('tracker')">Tracker খোলো</button></div></div>
+
+<div class="card"><h3>🧠 সত্যি নাকি মিথ? — Quiz</h3>
+<div class="tabs" id="quizTabs">
+<button data-lv="1" class="on" onclick="setQuizLevel(1)">Level 1 • সহজ</button>
+<button data-lv="2" onclick="setQuizLevel(2)">Level 2 • মাঝারি</button>
+<button data-lv="3" onclick="setQuizLevel(3)">Level 3 • কঠিন</button>
+</div>
+<p style="font-size:13px" id="quizBest"></p>
+<div class="qcard" id="quizBox"></div></div>
+
+<div class="card"><h3>🏆 Family Leaderboard — এই সপ্তাহ</h3><div id="winnerBox"></div><div id="lbBox"></div>
+<p style="font-size:12px;color:var(--mut)">পয়েন্ট আসে: মিশন শেষ (+10 করে), quiz-এর সঠিক উত্তর (+5), ট্র্যাকারে লগ (+2)। সপ্তাহ শেষে সবচেয়ে বেশি পয়েন্টধারীই বিজয়ী।</p></div>
+</section>
+
+<!-- ============ TRACKER ============ -->
+<section class="view" id="v-tracker">
+<h2 class="sec-title">📈 Health Tracker</h2>
+<p class="sec-sub">সব লগ শুধু এই ফোনেই সেভ থাকে। নিয়মিত লগ করলেই নিজের পরিবর্তন চোখে দেখা যায়।</p>
+
+<div class="card"><h3>🌸 Period / Cycle Tracker</h3>
+<p style="margin:0 0 6px;font-size:13px">পিরিয়ড শুরুর তারিখ লগ করো — তোমার আসল লগ থেকেই গড় চক্রের দৈর্ঘ্য হিসাব হবে। পরের পিরিয়ডের তারিখটি একটি <b>অনুমান</b> — চক্র স্বাভাবিকভাবেই কয়েকদিন এদিক-ওদিক হতে পারে।</p>
+<label>পিরিয়ড শুরুর তারিখ</label>
+<div style="display:flex;gap:8px"><input id="pStart" type="date"/><button class="btn small" onclick="logPeriod()">যোগ করো</button></div>
+<div id="periodStats" style="margin-top:12px"></div><div id="periodLogs"></div>
+<p style="font-size:12px;color:var(--mut)">ℹ️ এটি গর্ভনিরোধ বা উর্বরতার নির্ভরযোগ্য পদ্ধতি নয় — শুধু নিজের চক্র চেনার জন্য।</p></div>
+
+<div class="card"><h3 id="trkWeightH">⚖️ ওজন</h3>
+<div style="display:flex;gap:8px"><input id="tWeight" type="number" step="0.1" min="20" max="250" placeholder="আজকের ওজন (kg)"/><button class="btn small" onclick="logWeight()">যোগ করো</button></div>
+<div id="weightChart" style="margin-top:12px"></div><div id="weightLogs"></div></div>
+
+<div class="card"><h3 id="trkWaterH">💧 জল</h3><p style="margin:0"><span id="twPre">আজ পান করেছ:</span> <b id="todayWater" style="color:var(--sky)">0 ml</b> <span id="twMid">/ টার্গেট</span> <b id="todayWaterT"></b></p>
+<div class="progress" style="margin:10px 0"><i id="waterBar" style="width:0%"></i></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="addWater(200)">+200 ml</button><button class="btn small" onclick="addWater(250)">+250 ml</button><button class="btn small" onclick="addWater(500)">+500 ml</button></div></div>
+
+<div class="card"><h3 id="trkSleepH">😴 ঘুম</h3>
+<div style="display:flex;gap:8px"><input id="tSleep" type="number" step="0.5" min="0" max="24" placeholder="গতরাতে কত ঘণ্টা ঘুম?"/><button class="btn small" onclick="logSleep()">যোগ করো</button></div><div id="sleepLogs"></div></div>
+
+<div class="card"><h3 id="trkExH">🏃 ব্যায়াম</h3>
+<div class="grid2"><div><label id="exNameLbl">ব্যায়ামের নাম</label><input id="tExName" placeholder="যেমন: হাঁটা, পুশ-আপ"/></div>
+<div><label id="exMinLbl">সময় (মিনিট)</label><input id="tExMin" type="number" min="1" max="600" placeholder="যেমন: 20"/></div></div>
+<button class="btn small" style="margin-top:10px" onclick="logExercise()">যোগ করো</button><div id="exLogs"></div></div>
+
+<div class="card"><h3 id="trkNoteH">📝 নোট / কেমন লাগছে</h3>
+<textarea id="tNote" rows="2" placeholder="আজ শরীর-মন কেমন? যেকোনো লক্ষণ বা অনুভূতি লিখে রাখো…"></textarea>
+<button class="btn small" style="margin-top:10px" onclick="logNote()">নোট সেভ করো</button><div id="noteLogs"></div></div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="view" id="v-learn">
+<h2 class="sec-title">🎓 শেখা — Learn</h2>
+
+<div class="card"><h3>🔎 Problem Finder — সমস্যা খোঁজার হেল্পার</h3>
+<p style="font-size:13px">কয়েকটা প্রশ্নের উত্তরে মিলিয়ে সম্ভাব্য তথ্যের পেজ সাজেস্ট করবে। <b style="color:var(--amber)">এটা কোনো diagnosis (রোগ নির্ণয়) নয়</b> — শুধু পড়ার দিকনির্দেশ।</p>
+<label>কোন জায়গায় সমস্যা?</label><select id="fZone"></select>
+<label>সবচেয়ে বড় উপসর্গ</label><select id="fSym">
+<option value="">— বেছে নাও —</option><option>ব্যথা / জ্বালা</option><option>চুলকানি / দাগ / ফুসকুড়ি</option><option>ক্লান্তি / দুর্বল লাগা</option><option>ঘুম আসে না / মন খারাপ</option><option>হজমের গণ্ডগোল</option><option>দুশ্চিন্তা / ভুল ধারণা নিয়ে ভয়</option>
+</select>
+<button class="btn" style="width:100%;margin-top:12px" onclick="runFinder()">খুঁজে দেখাও</button>
+<div id="finderOut"></div></div>
+
+<div class="card"><h3 id="mythH">⚡ Myth vs Fact — ১২টি</h3><div id="mythList"></div></div>
+
+<div class="card"><h3 id="ageGuideH">🎂 বয়স অনুযায়ী গাইড</h3>
+<div class="tabs" id="ageTabs"></div><div id="ageBody"></div></div>
+
+<div class="card"><h3 id="routineH">🗓 Daily Routine — বয়স অনুযায়ী</h3><div id="routineBody"></div></div>
+
+<div class="card" style="display:none"><h3 id="learnExH">🏋️ ৮টি ব্যায়াম — ধাপে ধাপে</h3><div id="exList"></div></div>
+
+<div class="disclaimer">⚕️ <b>শেষ কথা:</b> শরীরের যেকোনো লক্ষণ ২–৩ সপ্তাহের বেশি থাকলে, বাড়তে থাকলে, বা red-flag লক্ষণ থাকলে — অ্যাপ নয়, সরাসরি ডাক্তার। নিজে নিজে অ্যান্টিবায়োটিক বা স্টেরয়েড ক্রিম ব্যবহার কোরো না।</div>
+</section>
+
+
+<!-- ============ EXERCISE HUB ============ -->
+<section class="view" id="v-exercise">
+<h2 class="sec-title" id="exTitle">🏋️ Exercise Hub</h2>
+<p class="sec-sub" id="exSub"></p>
+<div class="excat" id="exCats"></div>
+<div id="exListHub" style="margin-top:12px"></div>
+<div class="sensorbox" id="wearNote"></div>
+</section>
+
+<!-- ============ SESSION ============ -->
+<section class="view" id="v-session">
+<button class="btn ghost small" onclick="endSession(false)">← <span id="backTxt">Back</span></button>
+<div class="card" style="margin-top:12px;text-align:center">
+<h3 id="sesName" style="font-size:20px"></h3>
+<p id="sesMeta" style="margin:2px 0"></p>
+<div class="progress" style="margin:12px 0"><i id="sesProg" style="width:0%"></i></div>
+<div class="bigtime" id="sesBig">0:00</div>
+<div class="stepnow" id="sesStep"></div>
+<div id="sesSensor" class="sensorbox" style="text-align:left"></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+<button class="btn" id="sesPauseBtn" onclick="togglePause()">⏸ Pause</button>
+<button class="btn amber" id="sesPlusBtn" onclick="manualRep()" style="display:none">+1 Rep</button>
+<button class="btn ghost" onclick="endSession(true)" id="sesDoneBtn">✓ Done</button>
+</div>
+<div id="sesSteps" style="text-align:left;margin-top:12px"></div>
+</div>
+</section>
+
+</div><!-- wrap -->
+
+<nav class="bottomnav" id="bottomNav">
+<button data-v="home" class="on" onclick="go('home')"><span class="ic">🏠</span>হোম</button>
+<button data-v="family" onclick="go('family')"><span class="ic">👨‍👩‍👧</span>Family</button>
+<button data-v="body" onclick="go('body')"><span class="ic">🧍</span>শরীর</button>
+<button data-v="problems" onclick="go('problems')"><span class="ic">📚</span>সমস্যা</button>
+<button data-v="game" onclick="go('game')"><span class="ic">🎮</span>গেম</button>
+<button data-v="exercise" onclick="go('exercise')"><span class="ic">🏋️</span><span class="nv-ex">Exercise</span></button>
+<button data-v="tracker" onclick="go('tracker')"><span class="ic">📈</span>ট্র্যাকার</button>
+<button data-v="learn" onclick="go('learn')"><span class="ic">🎓</span>শেখা</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+var ZONES=[
+ {id:'head',n:'🧑 মাথা, চুল ও থাইরয়েড',e:'🧑 Head, Hair & Thyroid',c:'#F0ABFC'},
+ {id:'face',n:'😊 মুখ, ত্বক ও রক্ত',e:'😊 Face, Skin & Blood',c:'#FB7185'},
+ {id:'mind',n:'🧠 মন ও PMS',e:'🧠 Mind & PMS',c:'#C4B5FD'},
+ {id:'breast',n:'🎀 স্তন স্বাস্থ্য',e:'🎀 Breast Health',c:'#F472B6'},
+ {id:'belly',n:'🍽 পেট, হজম ও প্রস্রাব',e:'🍽 Belly, Digestion & Urine',c:'#FBBF24'},
+ {id:'cycle',n:'🌸 পিরিয়ড ও প্রজনন স্বাস্থ্য',e:'🌸 Period & Reproductive Health',c:'#F9A8D4'},
+ {id:'bone',n:'🦴 হাড়, পিঠ ও জয়েন্ট',e:'🦴 Bones, Back & Joints',c:'#FDBA74'}
+];
+function zn(z){return (typeof LANG!=='undefined'&&LANG==='en')?z.e:z.n;}
+var PROBLEMS=[
+{id:1,z:'cycle',t:'পিরিয়ডের ব্যথা (Period Pain)',cause:'পিরিয়ডের সময় জরায়ু সংকুচিত হয়ে ভেতরের আস্তরণ ঝরায় — prostaglandin নামের রাসায়নিক যত বেশি, ব্যথা তত তীব্র হয়। প্রথম ১–২ দিন তলপেটে মোচড়ানো ব্যথা, কোমর-পিঠে টান, মাথাব্যথা অনেকেরই হয় — এটা সাধারণত স্বাভাবিক শারীরবৃত্তীয় প্রক্রিয়া।',works:['তলপেটে গরম সেঁক (হট ওয়াটার ব্যাগ) — পেশি শিথিল করে, প্রমাণিত উপশম','হালকা হাঁটা ও কোমর-পেলভিসের নরম স্ট্রেচ — রক্ত চলাচল বাড়িয়ে ব্যথা কমায়','পর্যাপ্ত ঘুম, জল ও হালকা পুষ্টিকর খাবার; পিরিয়ডের আগে লবণ-ক্যাফেইন কমানো','ব্যথা অসহনীয় হলে ডাক্তারের পরামর্শে উপযুক্ত ব্যথানাশক — নিজে থেকে নিয়মিত ওষুধ নয়'],doesnt:['ব্যথা নিয়ে সম্পূর্ণ বিছানায় পড়ে থাকা — নড়াচড়া বন্ধ হলে ব্যথা বাড়ে','পেটে জোরে মালিশ বা অজানা ভেষজ/টোটকা — প্রমাণ নেই, ক্ষতিও হতে পারে'],red:['ব্যথা প্রতি মাসে বাড়ছে বা ওষুধেও কমছে না','পিরিয়ড ছাড়াও তলপেটে ব্যথা, জ্বর বা অস্বাভাবিক স্রাব','ব্যথায় স্কুল/কাজে যাওয়া অসম্ভব হয়ে পড়ছে — endometriosis-এর মতো কারণ খুঁজতে gynaecologist দেখাও']},
+{id:2,z:'cycle',t:'অনিয়মিত পিরিয়ড (Irregular Periods)',cause:'স্বাভাবিক চক্র ২১–৩৫ দিনের মধ্যে হতে পারে এবং ২–৭ দিন রক্তপাত স্বাভাবিক। বয়ঃসন্ধির প্রথম ২ বছর ও মেনোপজের আগে চক্র অনিয়মিত হওয়া সাধারণ। এছাড়া মানসিক চাপ, ওজনের হঠাৎ বদল, বেশি ব্যায়াম, থাইরয়েড বা PCOS চক্র এলোমেলো করতে পারে।',works:['অন্তত ৩ মাস চক্রের তারিখ লিখে রাখা — এই অ্যাপের Period Tracker-এ লগ করো','ঘুম, খাবার ও ওজনের স্থির রুটিন — হরমোনের ছন্দ এতে ঠিক থাকে','চাপ কমানো ও অতিরিক্ত crash diet এড়ানো'],doesnt:['চক্র ঠিক করতে নিজে থেকে হরমোনের ওষুধ/জন্মনিয়ন্ত্রণ বড়ি শুরু করা','এক মাস দেরি হলেই আতঙ্ক — মাঝে মাঝে ২–৩ দিন এদিক-ওদিক স্বাভাবিক'],red:['৩ মাসের বেশি পিরিয়ড সম্পূর্ণ বন্ধ (গর্ভাবস্থা ছাড়া)','২১ দিনের কম বা ৩৫ দিনের বেশি ব্যবধান বারবার','খুব বেশি রক্তপাত — ঘণ্টায় প্যাড ভিজে যাওয়া বা বড় রক্তজমাট']},
+{id:3,z:'mind',t:'PMS — পিরিয়ডের আগের শারীরিক ও মানসিক বদল',cause:'চক্রের দ্বিতীয়ার্ধে estrogen ও progesterone-এর ওঠানামায় পিরিয়ডের ৩–৭ দিন আগে স্তনে টান, পেট ফাঁপা, মাথাব্যথা, বিরক্তি, মন খারাপ বা কান্না পাওয়া — একে PMS বলে। বেশিরভাগ নারীর জীবনে কোনো না কোনো সময়ে হয়।',works:['চক্রের সঙ্গে লক্ষণ মিলিয়ে লিখে রাখা — প্যাটার্ন বুঝলে সামলানো সহজ হয়','এই দিনগুলোতে লবণ, ক্যাফেইন ও চিনি কমানো — পেট ফাঁপা ও টান কমে','রোজ হালকা ব্যায়াম/হাঁটা ও ঘুম ঠিক রাখা','ক্যালসিয়াম ও ম্যাগনেসিয়ামসমৃদ্ধ খাবার — দুধ, দই, কলা, বাদাম, শাক'],doesnt:['নিজেকে "পাগল" বা দুর্বল ভাবা — এটি হরমোনজনিত বাস্তব শারীরিক অবস্থা','এই সময় বড় সিদ্ধান্ত বা ঝগড়া এড়িয়ে চলার চেষ্টা — সম্ভব হলে'],red:['লক্ষণ এত তীব্র যে কাজ/পড়া/সম্পর্ক নষ্ট হচ্ছে (PMDD হতে পারে)','প্রতি মাসে তীব্র মন খারাপ বা নিজের ক্ষতির চিন্তা — ডাক্তার/কাউন্সেলরের সাহায্য নাও']},
+{id:4,z:'cycle',t:'PCOS-এর লক্ষণ — কখন সন্দেহ করবে?',cause:'PCOS (Polycystic Ovary Syndrome) একটি হরমোনজনিত অবস্থা যেখানে androgen বেশি থাকায় ডিম্বস্ফোটন অনিয়মিত হয়। লক্ষণ: অনিয়মিত পিরিয়ড, মুখে/শরীরে অতিরিক্ত লোম, ব্রণ, মাথার চুল পাতলা হওয়া, ওজন বাড়া। শুধু আলট্রাসাউন্ডে "cyst" দেখলেই PCOS নয় — রোগ নির্ণয় ডাক্তারের কাজ।',works:['ওজন মাত্র ৫–১০% কমলেও চক্র ও হরমোনে বড় উন্নতি হতে পারে','চিনি ও পরিশোধিত কার্ব কমিয়ে প্রোটিন-আঁশ বাড়ানো','সপ্তাহে অন্তত ১৫০ মিনিট মাঝারি ব্যায়াম','চক্র, ওজন ও লক্ষণ নিয়মিত লগ রাখা — ডাক্তারকে দেখাতে কাজে লাগে'],doesnt:['ইন্টারনেটের "PCOS সারানোর চা/সাপ্লিমেন্ট" — প্রমাণিত চিকিৎসা নয়','নিজে থেকে মেটফরমিন বা হরমোন ওষুধ শুরু করা'],red:['পিরিয়ড ২–৩ মাস বন্ধ থাকা','দ্রুত ওজন বাড়া, ঘাড়ে কালো মোটা দাগ (acanthosis)','গর্ভধারণে দীর্ঘদিন চেষ্টা করেও সফল না হওয়া — gynaecologist দেখাও']},
+{id:5,z:'cycle',t:'সাদা স্রাব — স্বাভাবিক নাকি সংক্রমণ?',cause:'যোনি নিজেকে পরিষ্কার রাখতে স্বাভাবিকভাবেই স্বচ্ছ/সাদা, গন্ধহীন স্রাব তৈরি করে — চক্রের মাঝামাঝি (ডিম্বস্ফোটনের সময়) এটি বেশি ও টানটান হয়, এটা স্বাভাবিক। স্রাবের রঙ, গন্ধ বা ধরন বদলে গেলে ও চুলকানি/জ্বালা থাকলে সংক্রমণের লক্ষণ হতে পারে।',works:['সুতির অন্তর্বাস, ভেজা কাপড় বেশিক্ষণ না পরা','শুধু বাইরের অংশ জল দিয়ে পরিষ্কার — ভেতরে সাবান/ডুশ নয়, যোনি নিজেই পরিষ্কার থাকে','প্যাড/লাইনার বেশিক্ষণ ব্যবহার না করা'],doesnt:['সুগন্ধি স্প্রে বা ঘরোয়া কিছু যোনিতে লাগানো — স্বাভাবিক ব্যাকটেরিয়ার ভারসাম্য নষ্ট হয়','লজ্জায় লক্ষণ চেপে রাখা — সংক্রমণ সময়ে সারালে সহজে সারে'],red:['স্রাব হলুদ/সবুজ/ধূসর, দুর্গন্ধযুক্ত বা দইয়ের মতো ঘন সাদা','চুলকানি, জ্বালা, প্রস্রাবে জ্বালা বা তলপেটে ব্যথা','জ্বর বা যৌনমিলনে ব্যথা — ডাক্তার দেখাও, সঙ্গীরও চিকিৎসা লাগতে পারে']},
+{id:6,z:'belly',t:'প্রস্রাবের সংক্রমণ (UTI)',cause:'নারীদের মূত্রনালী ছোট বলে ব্যাকটেরিয়া (সাধারণত E. coli) সহজে মূত্রথলিতে পৌঁছায়। প্রস্রাবে জ্বালা, বারবার বেগ অথচ অল্প প্রস্রাব, তলপেটে চাপ — UTI-র সাধারণ লক্ষণ। প্রস্রাব চেপে রাখা ও কম জল পান ঝুঁকি বাড়ায়।',works:['পর্যাপ্ত জল পান — ব্যাকটেরিয়া ধুয়ে বের হতে সাহায্য করে','প্রস্রাব চেপে না রাখা; টয়লেটের পর সামনে থেকে পেছনে পরিষ্কার করা','যৌনমিলনের পর প্রস্রাব করে ফেলা'],doesnt:['জ্বালা নিয়ে নিজে থেকে অ্যান্টিবায়োটিক শুরু/মাঝপথে বন্ধ করা — resistance তৈরি হয়','শুধু ক্র্যানবেরি জুসে ভরসা — প্রতিরোধে সাহায্য করতে পারে, চিকিৎসা নয়'],red:['জ্বর, কোমরের পাশে ব্যথা, বমি — সংক্রমণ কিডনিতে উঠতে পারে, জরুরি ডাক্তার','প্রস্রাবে রক্ত','গর্ভাবস্থায় যেকোনো UTI লক্ষণ — সঙ্গে সঙ্গে ডাক্তার']},
+{id:7,z:'breast',t:'স্তন নিজে পরীক্ষা ও গোটা (Lump) — সচেতনতা',cause:'চক্রের হরমোনে স্তনের টিস্যু প্রতি মাসে বদলায় — পিরিয়ডের আগে টান/ব্যথা ও সামান্য গোটা-গোটা ভাব স্বাভাবিক হতে পারে। নিজের স্তনের স্বাভাবিক ধরন চেনা থাকলে নতুন কোনো বদল তাড়াতাড়ি ধরা পড়ে — এটাই self-awareness-এর উদ্দেশ্য, নিজে রোগ নির্ণয় নয়।',works:['মাসে একবার, পিরিয়ড শেষের ২–৩ দিন পর, গোসলের সময় ভেজা হাতে গোল করে পুরো স্তন ও বগল পরীক্ষা করা','আয়নায় আকার, ত্বক বা স্তনবৃন্তের বদল লক্ষ্য করা','নতুন গোটা পেলে ১ চক্র অপেক্ষা করে আবার দেখা — থেকে গেলে ডাক্তার'],doesnt:['গোটা পেলেই ক্যান্সার ভেবে আতঙ্ক — বেশিরভাগ গোটাই নিরীহ (cyst/fibroadenoma)','নিজে পরীক্ষা করে নিশ্চিন্ত হয়ে ডাক্তারি পরীক্ষা এড়িয়ে যাওয়া'],red:['শক্ত, নড়ে না এমন নতুন গোটা যা এক চক্র পরেও আছে','স্তনের ত্বকে কমলার খোসার মতো ভাব, ভেতরে ঢুকে যাওয়া স্তনবৃন্ত','স্তনবৃন্ত থেকে রক্তমিশ্রিত স্রাব — দেরি না করে ডাক্তার দেখাও']},
+{id:8,z:'face',t:'রক্তস্বল্পতা (Anaemia) ও আয়রনের ঘাটতি',cause:'পিরিয়ডে নিয়মিত রক্তক্ষরণ, খাবারে আয়রন কম, আর শরীরের চাহিদা বেশি (বয়ঃসন্ধি, গর্ভাবস্থা) — নারীদের রক্তস্বল্পতার প্রধান কারণ। লক্ষণ: ক্লান্তি, ফ্যাকাশে ভাব, মাথা ঘোরা, শ্বাসকষ্ট, চুল পড়া, নখ ভঙ্গুর।',works:['আয়রনসমৃদ্ধ খাবার: ডাল, ছোলা, শাক (পালং, কচু), খেজুর, তিল, মাংস/কলিজা (খেলে)','আয়রনের খাবারের সঙ্গে ভিটামিন C (লেবু, আমলকী, পেয়ারা) — শোষণ বাড়ে','আয়রনের খাবার/ওষুধের সঙ্গে চা-কফি নয় — শোষণ কমে যায়','সন্দেহ হলে রক্তের haemoglobin পরীক্ষা — সস্তা ও সহজ'],doesnt:['শুধু "রক্ত বাড়ানোর টনিক" খেয়ে কারণ না খোঁজা','নিজে থেকে দীর্ঘদিন আয়রন ওষুধ — অতিরিক্ত আয়রনও ক্ষতিকর হতে পারে'],red:['অজ্ঞান হয়ে যাওয়া, বুক ধড়ফড়, সামান্য কাজেই হাঁপিয়ে যাওয়া','গর্ভাবস্থায় রক্তস্বল্পতা — মা ও শিশু দুজনের জন্যই ঝুঁকি, ডাক্তারের তত্ত্বাবধান জরুরি']},
+{id:9,z:'head',t:'থাইরয়েডের লক্ষণ — চেনার উপায়',cause:'থাইরয়েড গ্রন্থির হরমোন কম (hypo) বা বেশি (hyper) হলে সারা শরীরের গতি বদলায়। নারীদের মধ্যে থাইরয়েড সমস্যা তুলনামূলক বেশি। কম হলে: ওজন বাড়া, ক্লান্তি, ঠান্ডা বেশি লাগা, চুল পড়া, অনিয়মিত পিরিয়ড। বেশি হলে: ওজন কমা, বুক ধড়ফড়, হাত কাঁপা, গরম বেশি লাগা।',works:['লক্ষণ মিললে TSH রক্ত পরীক্ষা — নিশ্চিত হওয়ার একমাত্র উপায়','ওষুধ শুরু হলে রোজ একই সময়ে, খালি পেটে খাওয়া ও নিয়মিত ফলো-আপ পরীক্ষা'],doesnt:['শুধু লক্ষণ দেখে নিজে রোগ ধরে নেওয়া — একই লক্ষণ অন্য কারণেও হয়','ওষুধ নিজে থেকে বন্ধ/কমবেশি করা'],red:['গলায় ফোলা/গোটা দেখা যাওয়া','গর্ভাবস্থায় থাইরয়েডের গণ্ডগোল সন্দেহ — শিশুর বিকাশের জন্য দ্রুত পরীক্ষা জরুরি']},
+{id:10,z:'head',t:'চুল পড়া (নারীদের)',cause:'দিনে ৫০–১০০টা চুল পড়া স্বাভাবিক। নারীদের বেশি পড়ার সাধারণ কারণ: আয়রনের ঘাটতি, থাইরয়েড, PCOS, প্রসবের ৩–৪ মাস পর হরমোনের বদল, মানসিক চাপ, অতিরিক্ত টাইট চুল বাঁধা ও হিট/কেমিক্যাল স্টাইলিং।',works:['কারণ খোঁজা: রক্তস্বল্পতা/থাইরয়েড/PCOS আছে কিনা দেখা','প্রোটিন ও আয়রনসমৃদ্ধ খাবার','টাইট বাঁধন কমানো, হিট স্টাইলিং সীমিত রাখা','ছবি তুলে ৩ মাস অন্তর তুলনা — উন্নতি ধীরে হয়'],doesnt:['দামি তেলে নতুন চুল গজায় — এমন প্রমাণ নেই','প্রতিদিন শ্যাম্পু করলেই চুল পড়ে — মিথ; নোংরা স্ক্যাল্প বরং ক্ষতি করে'],red:['গুচ্ছ গুচ্ছ ফাঁকা দাগ (patch) হয়ে চুল ওঠা','স্ক্যাল্পে চুলকানি/ঘা/খুশকিসহ চুল পড়া — dermatologist দেখাও']},
+{id:11,z:'face',t:'হরমোনজনিত ব্রণ ও ত্বক',cause:'চক্রের হরমোন ওঠানামায় পিরিয়ডের আগে ব্রণ বাড়া খুব সাধারণ। বড় বয়সে থুতনি-চোয়াল বরাবর গভীর ব্রণ, সঙ্গে অনিয়মিত পিরিয়ড/অতিরিক্ত লোম থাকলে PCOS-এর দিকেও ইঙ্গিত হতে পারে। রোদে মেলাজমা (ছোপ) বাড়ে, বিশেষত গর্ভাবস্থা ও বড়ি ব্যবহারে।',works:['দিনে ২ বার মৃদু ক্লেনজার, ময়েশ্চারাইজার ও রোজ sunscreen','ব্রণ না টেপা — দাগ ও গর্ত হয়','মেকআপ/প্রসাধনী non-comedogenic বেছে নেওয়া, রাতে ভালো করে তোলা','৩ মাস প্যাটার্ন লিখে রাখা — চক্রের সঙ্গে মিল দেখা যায় কিনা'],doesnt:['স্টেরয়েডযুক্ত "ফর্সা হওয়ার ক্রিম" — ত্বক পাতলা, দাগ ও ব্রণ আরও বাড়ে, দীর্ঘমেয়াদি ক্ষতি','লেবু/টুথপেস্ট ঘরোয়া টোটকা লাগানো — ত্বক পুড়তে পারে'],red:['গভীর, ব্যথাযুক্ত ব্রণ দাগ রেখে যাচ্ছে','ছোপ দ্রুত ছড়াচ্ছে বা আঁচিলের রঙ/আকার বদলাচ্ছে — dermatologist দেখাও']},
+{id:12,z:'cycle',t:'গর্ভাবস্থার প্রাথমিক তথ্য ও বিপদ-সংকেত',cause:'গর্ভাবস্থায় শরীরে বড় হরমোনগত ও শারীরিক বদল ঘটে। নিয়মিত প্রসবপূর্ব চেকআপ (antenatal check-up), ফলিক অ্যাসিড, আয়রন, পুষ্টিকর খাবার ও বিশ্রাম — সুস্থ গর্ভাবস্থার ভিত্তি। এই তথ্য সাধারণ শিক্ষার জন্য, ব্যক্তিগত যত্নের পরিকল্পনা ডাক্তার/ধাত্রীর সঙ্গে করতে হয়।',works:['গর্ভধারণের পরিকল্পনা থাকলে আগেই ফলিক অ্যাসিড শুরু করা — শিশুর স্নায়ুতন্ত্রের জন্য','প্রথম ৩ মাসের মধ্যে প্রথম antenatal চেকআপ ও প্রয়োজনীয় পরীক্ষা','আয়রন-ক্যালসিয়ামসমৃদ্ধ খাবার, পর্যাপ্ত জল ও ঘুম','ধূমপান/মদ সম্পূর্ণ বর্জন; যেকোনো ওষুধ ডাক্তারকে জানিয়ে'],doesnt:['"দুজনের খাবার" ভেবে দ্বিগুণ খাওয়া — প্রয়োজনের অতিরিক্ত ওজন ঝুঁকি বাড়ায়','নিজে থেকে যেকোনো ওষুধ/ভেষজ খাওয়া — অনেক ওষুধ গর্ভে নিরাপদ নয়'],red:['যোনিপথে রক্তপাত বা তীব্র তলপেটে ব্যথা','শিশুর নড়াচড়া কমে যাওয়া/বন্ধ হওয়া','তীব্র মাথাব্যথা, চোখে ঝাপসা, মুখ-হাত ফোলা — প্রি-এক্ল্যাম্পসিয়ার সংকেত হতে পারে, জরুরি ভিত্তিতে হাসপাতাল']},
+{id:13,z:'cycle',t:'প্রসব-পরবর্তী যত্ন (Postpartum Care)',cause:'সন্তান জন্মের পর প্রথম ৬ সপ্তাহে শরীর আগের অবস্থায় ফিরতে থাকে — জরায়ু সংকোচন, রক্তস্রাব (lochia) ধীরে কমা, হরমোনের বদলে মেজাজের ওঠানামা স্বাভাবিক। এই সময় বিশ্রাম, পুষ্টি ও মানসিক সমর্থন সবচেয়ে জরুরি।',works:['যতটা সম্ভব বিশ্রাম — শিশু ঘুমালে মাও ঘুমানোর চেষ্টা','আয়রন ও প্রোটিনসমৃদ্ধ খাবার, প্রচুর জল — স্তন্যদানেও সাহায্য করে','সেলাই/ক্ষতের যত্ন ও পরিষ্কার-পরিচ্ছন্নতা; ভারী কাজ প্রথম সপ্তাহগুলোতে নয়','স্তন্যদান: চাহিদা অনুযায়ী বারবার — প্রথম ৬ মাস শুধু মায়ের দুধই যথেষ্ট','"বেবি ব্লুজ" — প্রথম কয়েকদিন মন খারাপ/কান্না সাধারণ; পরিবারের সমর্থন জরুরি'],doesnt:['লোককথায় নির্দিষ্ট পুষ্টিকর খাবার বন্ধ রাখা — এই সময় খাবারেই শক্তি ফেরে','মন খারাপকে দুর্বলতা ভেবে চেপে রাখা'],red:['অতিরিক্ত রক্তস্রাব, দুর্গন্ধযুক্ত স্রাব বা জ্বর — সংক্রমণ হতে পারে','২ সপ্তাহের বেশি তীব্র মন খারাপ, শিশুর যত্নে অনীহা, নিজের/শিশুর ক্ষতির চিন্তা — postpartum depression হতে পারে, দ্রুত সাহায্য নাও']},
+{id:14,z:'cycle',t:'জন্মনিয়ন্ত্রণ — প্রাথমিক তথ্য (তথ্যমূলক)',cause:'পরিবার পরিকল্পনার নানা পদ্ধতি আছে — কনডম (একমাত্র পদ্ধতি যা যৌনবাহিত সংক্রমণ থেকেও রক্ষা করে), সম্মিলিত বড়ি, কপার/হরমোনাল IUD (কপার-টি), ইনজেকশন, ইমপ্ল্যান্ট ও স্থায়ী পদ্ধতি। প্রতিটির কার্যকারিতা, সুবিধা ও পার্শ্বপ্রতিক্রিয়া আলাদা — সঠিক পদ্ধতি বেছে নিতে ডাক্তার/স্বাস্থ্যকর্মীর পরামর্শ নেওয়াই নিয়ম। এই কার্ড শুধু সাধারণ তথ্যের জন্য।',works:['নিজের স্বাস্থ্য, বয়স, ধূমপানের অভ্যাস ও ভবিষ্যৎ পরিকল্পনা জানিয়ে ডাক্তারের সঙ্গে আলোচনা করে পদ্ধতি বাছা','বড়ি নিলে রোজ একই সময়ে — ভুলে গেলে প্যাকেটের নির্দেশ/ডাক্তারের পরামর্শ মানা','যেকোনো পদ্ধতিতে অস্বাভাবিক লক্ষণ হলে ফলো-আপ করা'],doesnt:['অন্যের অভিজ্ঞতা শুনে নিজে পদ্ধতি শুরু/বদল করা','জরুরি বড়ি (emergency pill) নিয়মিত পদ্ধতি হিসেবে ব্যবহার — এটি শুধু জরুরি অবস্থার জন্য'],red:['বড়ি চলাকালীন তীব্র মাথাব্যথা, বুকে ব্যথা, পায়ে ফোলা-ব্যথা — সঙ্গে সঙ্গে ডাক্তার','IUD থাকা অবস্থায় তীব্র তলপেটে ব্যথা বা অস্বাভাবিক রক্তপাত']},
+{id:15,z:'cycle',t:'মেনোপজ — কী জানা দরকার',cause:'সাধারণত ৪৫–৫৫ বছরে পিরিয়ড স্থায়ীভাবে বন্ধ হওয়াকে মেনোপজ বলে; তার আগের বছরগুলোতে (perimenopause) চক্র অনিয়মিত, হঠাৎ গরম লাগা (hot flush), রাতে ঘাম, ঘুমের সমস্যা ও মেজাজ বদল হতে পারে — estrogen কমার কারণে। ১২ মাস টানা পিরিয়ড না হলে মেনোপজ ধরা হয়।',works:['স্তরওয়ালা পোশাক, ঠান্ডা ঘর — hot flush সামলাতে সাহায্য করে','ক্যালসিয়াম ও ভিটামিন D, ওজন-বহনকারী ব্যায়াম — হাড় রক্ষায়','ঘুমের রুটিন ও ক্যাফেইন কমানো','লক্ষণ জীবনযাত্রা ব্যাহত করলে ডাক্তারের সঙ্গে হরমোন থেরাপিসহ বিকল্প নিয়ে আলোচনা'],doesnt:['নিজে থেকে হরমোন ওষুধ/সাপ্লিমেন্ট শুরু করা','মেনোপজকে "রোগ" ভাবা — এটি জীবনের স্বাভাবিক পর্যায়'],red:['মেনোপজের পর যেকোনো রক্তপাত — অবশ্যই ডাক্তার দেখাও','৪৫ বছরের আগে পিরিয়ড বন্ধ হয়ে যাওয়া (early menopause)']},
+{id:16,z:'bone',t:'হাড়ের স্বাস্থ্য, ক্যালসিয়াম ও অস্টিওপোরোসিস',cause:'৩০ বছরের পর থেকে হাড়ের ঘনত্ব ধীরে কমে; মেনোপজের পর estrogen কমায় এই ক্ষয় দ্রুত হয় — হাড় ভঙ্গুর হয়ে সামান্য আঘাতেই ভাঙতে পারে (osteoporosis)। নারীদের ঝুঁকি পুরুষদের তুলনায় বেশি, তাই আগে থেকে যত্ন জরুরি।',works:['ক্যালসিয়ামসমৃদ্ধ খাবার: দুধ, দই, পনির, ছোট মাছ (কাঁটাসহ), তিল, শাক','ভিটামিন D-র জন্য রোদে থাকা ও প্রয়োজনে পরীক্ষা করে সাপ্লিমেন্ট (ডাক্তারের পরামর্শে)','ওজন-বহনকারী ব্যায়াম: হাঁটা, সিঁড়ি, হালকা ওজনের ব্যায়াম — হাড় মজবুত রাখে','বাড়িতে পড়ে যাওয়ার ঝুঁকি কমানো: ভালো আলো, বাথরুমে ধরার হাতল, ঢিলে কার্পেট সরানো'],doesnt:['শুধু ক্যালসিয়াম ওষুধ খেলেই হাড় মজবুত — ব্যায়াম ও ভিটামিন D ছাড়া অসম্পূর্ণ','ধূমপান — হাড়ের ক্ষয় বাড়ায়'],red:['সামান্য পড়া/আঘাতে হাড় ভাঙা','বয়সের সঙ্গে উচ্চতা লক্ষণীয় কমা বা পিঠ বেঁকে যাওয়া — ডাক্তার দেখাও, bone density (DEXA) পরীক্ষা লাগতে পারে']},
+{id:17,z:'cycle',t:'জরায়ুমুখের স্বাস্থ্য ও HPV টিকা — সচেতনতা',cause:'জরায়ুমুখের ক্যান্সারের প্রধান কারণ HPV ভাইরাসের দীর্ঘমেয়াদি সংক্রমণ। এটি প্রতিরোধযোগ্য: HPV টিকা (সাধারণত ৯–১৪ বছর বয়সে সবচেয়ে কার্যকর; বড় বয়সে ডাক্তারের পরামর্শ অনুযায়ী) এবং নিয়মিত স্ক্রিনিং (Pap smear / VIA — বয়স ও দেশের নির্দেশিকা অনুযায়ী) ঝুঁকি অনেক কমায়।',works:['মেয়ের বয়স ৯–১৪ হলে HPV টিকা নিয়ে ডাক্তার/স্বাস্থ্যকেন্দ্রে খোঁজ নেওয়া','প্রাপ্তবয়স্ক নারীদের নির্দেশিকা অনুযায়ী নিয়মিত cervical screening করা','ধূমপান বর্জন — ঝুঁকি বাড়ায়'],doesnt:['লক্ষণ নেই মানেই পরীক্ষা লাগবে না — প্রাথমিক পর্যায়ে সাধারণত লক্ষণ থাকে না, স্ক্রিনিং সেজন্যই','টিকা নিলে স্ক্রিনিং আর লাগবে না — দুটোই দরকার'],red:['যৌনমিলনের পর রক্তপাত, অস্বাভাবিক স্রাব বা শ্রোণিতে ব্যথা','পিরিয়ডের বাইরে অনিয়মিত রক্তপাত — ডাক্তার দেখাও']}
+];
+var PEN={1:'Period pain',2:'Irregular periods',3:'PMS — pre-period body & mood changes',4:'PCOS signs — when to suspect it',5:'White discharge — normal vs infection',6:'Urinary tract infection (UTI)',7:'Breast self-check & lumps — awareness',8:'Anaemia & iron deficiency',9:'Thyroid signs — how to recognise them',10:'Hair fall (in women)',11:'Acne & skin problems (hormonal)',12:'Pregnancy basics & danger signs',13:'Postpartum care',14:'Contraception basics (factual information)',15:'Menopause — what to know',16:'Bone health, calcium & osteoporosis',17:'Cervical health & HPV vaccine — awareness'};
+var MYTHS=[
+{mb:'পিরিয়ডের সময় গোসল করলে বা চুল ধুলে ক্ষতি হয়',vb:'মিথ',eb:'পিরিয়ডে গোসল ও পরিষ্কার-পরিচ্ছন্নতা বরং জরুরি — সংক্রমণ প্রতিরোধ করে। কোনো ক্ষতির প্রমাণ নেই।',me:'Bathing or washing hair during periods is harmful',ve:'Myth',ee:'Bathing and hygiene during periods are actually important — they prevent infection. There is no evidence of harm.'},
+{mb:'পিরিয়ডের রক্ত "অশুদ্ধ" বা শরীরের বর্জ্য',vb:'মিথ',eb:'পিরিয়ডের রক্ত জরায়ুর আস্তরণের টিস্যু ও রক্ত — শরীরের স্বাভাবিক প্রক্রিয়া, "বিষ" বা বর্জ্য নয়।',me:'Period blood is "impure" or body waste',ve:'Myth',ee:'Period blood is uterine lining tissue and blood — a normal body process, not "poison" or waste.'},
+{mb:'সাদা স্রাব মানেই অসুখ',vb:'মিথ',eb:'স্বচ্ছ/সাদা, গন্ধহীন স্রাব যোনির স্বাভাবিক পরিষ্কার প্রক্রিয়া। রঙ-গন্ধ বদল, চুলকানি বা জ্বালা থাকলেই চিন্তার বিষয়।',me:'White discharge always means disease',ve:'Myth',ee:'Clear/white, odourless discharge is the vagina\'s normal self-cleaning. Worry only if colour or smell changes, or there is itching or burning.'},
+{mb:'পিরিয়ডে ব্যায়াম করা উচিত নয়',vb:'মিথ',eb:'হালকা-মাঝারি ব্যায়াম পিরিয়ডের ব্যথা ও মন খারাপ কমাতে প্রমাণিতভাবে সাহায্য করে। শরীর বুঝে গতি কমানো যায়।',me:'You should not exercise during periods',ve:'Myth',ee:'Light-to-moderate exercise is proven to reduce period pain and low mood. You can slow down as your body tells you.'},
+{mb:'জন্মনিয়ন্ত্রণ বড়ি খেলে পরে বন্ধ্যাত্ব হয়',vb:'মিথ',eb:'বড়ি বন্ধ করলে সাধারণত দ্রুতই স্বাভাবিক উর্বরতা ফিরে আসে — স্থায়ী বন্ধ্যাত্বের প্রমাণ নেই।',me:'Birth-control pills cause permanent infertility later',ve:'Myth',ee:'Fertility usually returns quickly after stopping the pill — there is no evidence of permanent infertility.'},
+{mb:'কুমারীত্ব শারীরিক পরীক্ষায় প্রমাণ করা যায়',vb:'মিথ',eb:'কোনো শারীরিক পরীক্ষায় কুমারীত্ব প্রমাণ করা যায় না — hymen নানা কারণে বদলাতে পারে। WHO এই ধরনের পরীক্ষাকে অবৈজ্ঞানিক বলেছে।',me:'Virginity can be proven by a physical test',ve:'Myth',ee:'No physical examination can prove virginity — the hymen can change for many reasons. The WHO calls such testing unscientific.'},
+{mb:'স্তনে গোটা মানেই ক্যান্সার',vb:'মিথ',eb:'বেশিরভাগ স্তনের গোটা নিরীহ (cyst বা fibroadenoma)। তবু নতুন গোটা থেকে গেলে পরীক্ষা করানো জরুরি।',me:'A breast lump always means cancer',ve:'Myth',ee:'Most breast lumps are harmless (cysts or fibroadenomas). Still, any new lump that stays must be examined.'},
+{mb:'মেনোপজ মানেই নারীত্ব শেষ',vb:'মিথ',eb:'মেনোপজ জীবনের স্বাভাবিক পর্যায় — অনেক নারী এই সময়ে আরও সক্রিয় ও আত্মবিশ্বাসী জীবন যাপন করেন।',me:'Menopause means womanhood is over',ve:'Myth',ee:'Menopause is a natural life stage — many women live even more active, confident lives in this phase.'},
+{mb:'গর্ভাবস্থায় "দুজনের সমান" খেতে হয়',vb:'মিথ',eb:'প্রয়োজন মাত্র সামান্য বাড়ে (শেষের দিকে ~৩০০ kcal) — মানসম্পন্ন খাবারই আসল, দ্বিগুণ পরিমাণ নয়।',me:'In pregnancy you must eat for two',ve:'Myth',ee:'Needs rise only slightly (about 300 kcal late in pregnancy) — quality of food matters, not double quantity.'},
+{mb:'PCOS থাকলে গর্ভধারণ অসম্ভব',vb:'মিথ',eb:'PCOS-এ ডিম্বস্ফোটন অনিয়মিত হতে পারে, কিন্তু অনেক নারীই জীবনযাত্রা বদল ও চিকিৎসায় গর্ভধারণ করেন।',me:'With PCOS, pregnancy is impossible',ve:'Myth',ee:'PCOS can make ovulation irregular, but many women conceive with lifestyle changes and treatment.'},
+{mb:'পিরিয়ডের ব্যথা সবারই সহ্য করতে হয়, চিকিৎসা নেই',vb:'অর্ধসত্য',eb:'সাধারণ ব্যথায় গরম সেঁক ও জীবনযাত্রা কাজ করে; কিন্তু তীব্র/বাড়তে থাকা ব্যথা endometriosis-এর লক্ষণ হতে পারে — চিকিৎসা আছে, ডাক্তার দেখানো উচিত।',me:'Period pain must simply be endured; there is no treatment',ve:'Half-true',ee:'Heat and lifestyle help ordinary pain; but severe or worsening pain can be a sign of endometriosis — treatment exists, so see a doctor.'},
+{mb:'ক্যালসিয়াম শুধু বুড়ো বয়সে লাগে',vb:'মিথ',eb:'হাড়ের ঘনত্ব ৩০ বছরের মধ্যেই সর্বোচ্চ হয় — কৈশোর-যৌবনেই ক্যালসিয়াম ও ব্যায়ামে হাড়ের "ব্যাংক" গড়ে ওঠে।',me:'Calcium is only needed in old age',ve:'Myth',ee:'Bone density peaks by about age 30 — the bone "bank" is built in youth with calcium and exercise.'}
+];
+var AGES=[
+{a:'10–19',t:'বয়ঃসন্ধি ও পিরিয়ডের শুরু',te:'Puberty & first periods',pts:['প্রথম পিরিয়ড সাধারণত ১০–১৫ বছরে আসে; প্রথম ২ বছর অনিয়মিত হওয়া স্বাভাবিক','স্তন গড়া, লোম, ব্রণ, মেজাজ বদল — সবই স্বাভাবিক বিকাশ; সবার সময় এক নয়','বৃদ্ধির জন্য ক্যালসিয়াম, আয়রন ও ঘুম ৮–৯ ঘণ্টা খুব জরুরি','৯–১৪ বছরে HPV টিকা সবচেয়ে কার্যকর — অভিভাবকসহ ডাক্তারের সঙ্গে কথা বলো'],ptse:['The first period usually comes between ages 10–15; irregularity in the first 2 years is normal','Breast development, body hair, acne and mood changes are all normal development; timing differs for everyone','Calcium, iron and 8–9 hours of sleep are vital for growth','The HPV vaccine works best at ages 9–14 — talk to a doctor with a parent or guardian'],r:'ঘুম ৯:৩০–১০টার মধ্যে • সকালে রোদ ১৫ মিনিট • প্যাড বদল ৪–৬ ঘণ্টা অন্তর • খেলা/হাঁটা রোজ ১ ঘণ্টা • চক্রের তারিখ লিখে রাখা',re:'Sleep by 9:30–10 pm • 15 min morning sunlight • Change pads every 4–6 hours • Play/walk 1 hour daily • Note your cycle dates'},
+{a:'20–29',t:'প্রজনন বয়স — ভিত গড়ার দশক',te:'Reproductive years — the foundation decade',pts:['চক্র নিয়মিত হওয়ার কথা — অনিয়ম থাকলে লগ রেখে প্যাটার্ন দেখো','রক্তস্বল্পতা এড়াতে আয়রনসমৃদ্ধ খাবার; পিরিয়ড বেশি হলে পরীক্ষা করাও','পরিবার পরিকল্পনা নিয়ে সঠিক তথ্য ডাক্তার/স্বাস্থ্যকর্মীর কাছ থেকে নাও','হাড়ের ঘনত্ব এই দশকেই শীর্ষে পৌঁছায় — ক্যালসিয়াম ও ব্যায়ামে বিনিয়োগ করো'],ptse:['Cycles should settle into a regular pattern — log them and watch the pattern','Eat iron-rich food to prevent anaemia; get tested if periods are heavy','Get family-planning information from a doctor or health worker','Bone density peaks in this decade — invest in calcium and exercise'],r:'ওঠা ৬–৭টা • ব্যায়াম ৩০–৪৫ মিনিট • আয়রন+ভিটামিন C একসঙ্গে • চক্র লগ করা • ঘুম ১১টার মধ্যে',re:'Wake 6–7 am • Exercise 30–45 min • Iron + vitamin C together • Log your cycle • Sleep by 11 pm'},
+{a:'30–39',t:'যত্ন ও নজরদারির দশক',te:'The care & watch decade',pts:['নির্দেশিকা অনুযায়ী cervical screening (Pap/VIA) শুরু/চালিয়ে যাওয়া','স্তন-সচেতনতা: মাসিক নিজে পরীক্ষার অভ্যাস','গর্ভাবস্থার পরিকল্পনা থাকলে ফলিক অ্যাসিড ও প্রি-কনসেপশন চেকআপ','থাইরয়েড ও রক্তে চিনি — ক্লান্তি/ওজন বদল থাকলে পরীক্ষা'],ptse:['Start/continue cervical screening (Pap/VIA) as per guidelines','Breast awareness: a monthly self-check habit','If planning pregnancy, folic acid and a pre-conception check-up','Thyroid and blood sugar — test if you have fatigue or weight changes'],r:'ওঠা ৬টা • হাঁটা/ব্যায়াম ৩০ মিনিট • মাসে একবার স্তন নিজে পরীক্ষা • রাতের খাবার হালকা • ঘুম ১০:৩০–১১টা',re:'Wake 6 am • Walk/exercise 30 min • Breast self-check once a month • Light dinner • Sleep 10:30–11 pm'},
+{a:'40–49',t:'পেরিমেনোপজ — বদলের দশক',te:'Perimenopause — the transition decade',pts:['চক্র অনিয়মিত, hot flush, ঘুমের সমস্যা শুরু হতে পারে — স্বাভাবিক বদল','হৃদরোগের ঝুঁকি বাড়তে শুরু করে — BP, চিনি, কোলেস্টেরল বছরে পরীক্ষা','হাড় রক্ষায় ক্যালসিয়াম, ভিটামিন D ও ওজন-বহনকারী ব্যায়াম বাড়াও','অস্বাভাবিক রক্তপাত হলে অবহেলা নয় — ডাক্তার দেখাও'],ptse:['Cycles may turn irregular, with hot flushes and sleep problems — a normal transition','Heart risk starts rising — test BP, sugar and cholesterol yearly','Increase calcium, vitamin D and weight-bearing exercise to protect bones','Never ignore abnormal bleeding — see a doctor'],r:'ওঠা ৫:৩০–৬টা • সকালে হাঁটা ৩০–৪০ মিনিট • লবণ-চিনি কম • শ্বাস/ধ্যান ১০ মিনিট • ঘুম ১০টার মধ্যে',re:'Wake 5:30–6 am • Morning walk 30–40 min • Less salt and sugar • Breathing/meditation 10 min • Sleep by 10 pm'},
+{a:'50+',t:'মেনোপজ-পরবর্তী — সক্রিয় ও সতর্ক',te:'Post-menopause — active & alert',pts:['অস্টিওপোরোসিসের ঝুঁকি সবচেয়ে বেশি — পড়ে যাওয়া প্রতিরোধ ও হাড়ের যত্ন সর্বোচ্চ অগ্রাধিকার','মেনোপজের পর যেকোনো রক্তপাত মানেই ডাক্তার — দেরি নয়','পেলভিক ফ্লোর ব্যায়াম (Kegel) প্রস্রাব ধরে রাখার ক্ষমতায় সাহায্য করে','নিয়মিত চেকআপ: BP, চিনি, চোখ; ওষুধ নিজে থেকে বদল নয়'],ptse:['Osteoporosis risk is highest — fall prevention and bone care are top priority','Any bleeding after menopause means see a doctor — do not delay','Pelvic-floor (Kegel) exercise helps bladder control','Regular check-ups: BP, sugar, eyes; never change medicines on your own'],r:'ওঠা ৫:৩০টা • হাঁটা ৩০ মিনিট + ভারসাম্যের ব্যায়াম • ক্যালসিয়ামসমৃদ্ধ খাবার ছোট ছোট বেলায় • দুপুরে বিশ্রাম ২০ মিনিট • ঘুম ৯:৩০–১০টা',re:'Wake 5:30 am • Walk 30 min + balance exercise • Calcium-rich food in small frequent meals • Rest 20 min in the afternoon • Sleep 9:30–10 pm'}
+];
+var EXERCISES=[
+{n:'পুশ-আপ (Push-up)',ne:'Push-up',for:'বুক, কাঁধ, হাত — বয়স ১৩+',fore:'Chest, shoulders, arms — age 13+',steps:['হাত কাঁধের নিচে, শরীর সোজা লাইনে','কনুই বাঁকিয়ে বুক মেঝের কাছে নামাও','ঠেলে উপরে ওঠো — শ্বাস ছাড়তে ছাড়তে','শুরুতে ৩ সেট × ৫–৮টা; কঠিন লাগলে হাঁটু রেখে করো'],stepse:['Hands under shoulders, body in one straight line','Bend the elbows and lower your chest close to the floor','Push back up while breathing out','Start with 3 sets × 5–8; keep your knees down if it is too hard']},
+{n:'স্কোয়াট (Squat)',ne:'Squat',for:'পা ও নিতম্ব — সব বয়স',fore:'Legs & glutes — all ages',steps:['পা কাঁধ-সমান ফাঁক, পায়ের আঙুল সামান্য বাইরে','চেয়ারে বসার মতো করে নিতম্ব নামাও','হাঁটু পায়ের আঙুলের লাইন ছাড়িয়ে যাবে না','গোড়ালিতে ভর দিয়ে ওঠো — ৩ সেট × ১০টা'],stepse:['Feet shoulder-width apart, toes slightly out','Lower your hips as if sitting on a chair','Knees must not cross the line of your toes','Push through your heels to stand — 3 sets × 10']},
+{n:'প্ল্যাঙ্ক (Plank)',ne:'Plank',for:'কোর ও পিঠ — ব্যথা প্রতিরোধ',fore:'Core & back — prevents pain',steps:['কনুই মেঝেতে, শরীর এক সরলরেখায়','পেট টান টান, নিতম্ব ঝুলবে না','২০–৩০ সেকেন্ড ধরে রাখো, ধীরে বাড়াও ১ মিনিট'],stepse:['Elbows on the floor, body in one straight line','Belly tight, hips not sagging','Hold 20–30 seconds, slowly build up to 1 minute']},
+{n:'দ্রুত হাঁটা (Brisk Walk)',ne:'Brisk Walk',for:'হৃদয়, ওজন, মন — সব বয়সের সেরা',fore:'Heart, weight, mind — best for all ages',steps:['এমন গতিতে হাঁটো যাতে কথা বলা যায় কিন্তু গান গাওয়া কঠিন','দিনে ৩০ মিনিট — একটানা বা ১০+১০+১০ ভাগে','হাত দুলিয়ে, পিঠ সোজা রেখে'],stepse:['Walk at a pace where talking is possible but singing is hard','30 minutes a day — in one go or split 10+10+10','Swing your arms and keep your back straight']},
+{n:'ঘাড় ও কাঁধ স্ট্রেচ',ne:'Neck & Shoulder Stretch',for:'ফোন-ঘাড়ের জন্য — সব বয়স',fore:'For phone-neck — all ages',steps:['কান কাঁধের দিকে হেলাও — ১৫ সেকেন্ড, দুই দিকে','কাঁধ গোল করে ১০ বার সামনে, ১০ বার পেছনে','চিবুক ভেতরে টেনে ৫ সেকেন্ড ধরে রাখো × ৫'],stepse:['Tilt your ear toward your shoulder — 15 seconds, both sides','Roll your shoulders 10 times forward, 10 times back','Pull your chin in and hold 5 seconds × 5']},
+{n:'কেগেল (Kegel)',ne:'Kegel',for:'Pelvic floor — Adult',fore:'Pelvic floor — Adult',steps:['প্রস্রাব মাঝপথে আটকাতে যে পেশি লাগে, সেটাই লক্ষ্য (অভ্যাসটা প্রস্রাবের সময় নয়, আলাদা সময়ে)','৫ সেকেন্ড চেপে ধরো, ৫ সেকেন্ড ছাড়ো','দিনে ১০ বার × ৩ সেট — বসে/শুয়ে যেকোনো জায়গায়'],stepse:['The muscle that stops urine mid-stream is the target (practise at a separate time, not while urinating)','Squeeze for 5 seconds, release for 5 seconds','10 times a day × 3 sets — sitting or lying, anywhere']},
+{n:'শ্বাসের ব্যায়াম (Box Breathing)',ne:'Box Breathing',for:'মন ও ঘুম — সব বয়স',fore:'Mind & sleep — all ages',steps:['৪ সেকেন্ডে নাক দিয়ে শ্বাস নাও','৪ সেকেন্ড ধরে রাখো','৪ সেকেন্ডে মুখ দিয়ে ছাড়ো','৪ সেকেন্ড থামো — ৫ রাউন্ড; ঘুমের আগে বিশেষ কাজের'],stepse:['Breathe in through the nose for 4 seconds','Hold for 4 seconds','Breathe out through the mouth for 4 seconds','Pause 4 seconds — 5 rounds; especially useful before sleep']},
+{n:'লাঞ্জ (Lunge)',ne:'Lunge',for:'পা ও ভারসাম্য — ১৫+',fore:'Legs & balance — 15+',steps:['এক পা বড় করে সামনে এগোও','দুই হাঁটু বাঁকিয়ে শরীর নামাও','সামনের পায়ে ভর দিয়ে ফিরে এসো','দুই পায়ে ৮টা করে × ৩ সেট'],stepse:['Step one leg far forward','Bend both knees and lower your body','Push through the front leg to return','8 per leg × 3 sets']}
+];
+var QUIZ={
+1:[{sb:'পিরিয়ডে গোসল করা নিরাপদ ও জরুরি',se:'Bathing during periods is safe and important',f:true,eb:'সত্য। পরিষ্কার-পরিচ্ছন্নতা সংক্রমণ প্রতিরোধ করে।',ee:'True. Hygiene prevents infection.'},{sb:'সাদা স্রাব মানেই অসুখ',se:'White discharge always means disease',f:false,eb:'মিথ। স্বচ্ছ/সাদা গন্ধহীন স্রাব স্বাভাবিক; রঙ-গন্ধ বদল বা চুলকানি থাকলে চিন্তার বিষয়।',ee:'Myth. Clear/white odourless discharge is normal; worry if colour or smell changes or there is itching.'},{sb:'পিরিয়ডের ব্যথায় গরম সেঁক সাহায্য করে',se:'A warm compress helps period pain',f:true,eb:'সত্য। তাপ পেশি শিথিল করে ব্যথা কমায়।',ee:'True. Heat relaxes the muscles and eases pain.'},{sb:'দিনে ৫০–১০০টা চুল পড়া স্বাভাবিক',se:'Losing 50–100 hairs a day is normal',f:true,eb:'সত্য। চুলের স্বাভাবিক চক্রেই এতটা ঝরে।',ee:'True. That many hairs shed in the normal hair cycle.'},{sb:'পিরিয়ডে ব্যায়াম একদম বন্ধ রাখতে হয়',se:'Exercise must stop completely during periods',f:false,eb:'মিথ। হালকা ব্যায়াম ব্যথা কমাতে সাহায্য করে।',ee:'Myth. Gentle exercise helps reduce pain.'},{sb:'প্রথম পিরিয়ড ১০–১৫ বছরের মধ্যে আসা স্বাভাবিক',se:'A first period between ages 10–15 is normal',f:true,eb:'সত্য। সবার সময় আলাদা — এই পরিসরের মধ্যে এলেই স্বাভাবিক।',ee:'True. Timing differs for everyone — anywhere in this range is normal.'}],
+2:[{sb:'বেশিরভাগ স্তনের গোটা ক্যান্সার নয়',se:'Most breast lumps are not cancer',f:true,eb:'সত্য। বেশিরভাগই cyst/fibroadenoma — তবু নতুন গোটা পরীক্ষা করানো জরুরি।',ee:'True. Most are cysts or fibroadenomas — still, a new lump must be examined.'},{sb:'জন্মনিয়ন্ত্রণ বড়িতে স্থায়ী বন্ধ্যাত্ব হয়',se:'Birth-control pills cause permanent infertility',f:false,eb:'মিথ। বড়ি বন্ধ করলে উর্বরতা সাধারণত দ্রুত ফিরে আসে।',ee:'Myth. Fertility usually returns quickly after stopping.'},{sb:'নারীদের রক্তস্বল্পতার বড় কারণ আয়রনের ঘাটতি',se:'Iron deficiency is a major cause of anaemia in women',f:true,eb:'সত্য। পিরিয়ডে রক্তক্ষরণ ও খাবারে আয়রন কম থাকা প্রধান কারণ।',ee:'True. Period blood loss and low dietary iron are leading causes.'},{sb:'আয়রনের খাবারের সঙ্গে চা খেলে শোষণ বাড়ে',se:'Drinking tea with iron-rich food increases absorption',f:false,eb:'মিথ। চা আয়রন শোষণ কমায়; ভিটামিন C বাড়ায়।',ee:'Myth. Tea reduces iron absorption; vitamin C increases it.'},{sb:'HPV টিকা জরায়ুমুখের ক্যান্সারের ঝুঁকি কমায়',se:'The HPV vaccine reduces cervical cancer risk',f:true,eb:'সত্য। ৯–১৪ বছরে সবচেয়ে কার্যকর; সঙ্গে নিয়মিত স্ক্রিনিংও দরকার।',ee:'True. Most effective at ages 9–14; regular screening is still needed.'},{sb:'মেনোপজের পর সামান্য রক্তপাতও স্বাভাবিক',se:'Even slight bleeding after menopause is normal',f:false,eb:'মিথ। মেনোপজের পর যেকোনো রক্তপাতেই ডাক্তার দেখানো জরুরি।',ee:'Myth. Any bleeding after menopause needs a doctor, urgently.'}],
+3:[{sb:'PCOS মানেই গর্ভধারণ অসম্ভব',se:'PCOS means pregnancy is impossible',f:false,eb:'মিথ। জীবনযাত্রা বদল ও চিকিৎসায় অনেকেই গর্ভধারণ করেন।',ee:'Myth. Many conceive with lifestyle changes and treatment.'},{sb:'হাড়ের ঘনত্ব প্রায় ৩০ বছর বয়সে সর্বোচ্চ হয়',se:'Bone density peaks at around age 30',f:true,eb:'সত্য। তাই অল্প বয়সেই ক্যালসিয়াম ও ব্যায়ামের "ব্যাংক" গড়তে হয়।',ee:'True. That is why the calcium-and-exercise "bank" must be built young.'},{sb:'যোনির ভেতরে সাবান/ডুশ দিয়ে পরিষ্কার করা ভালো',se:'Cleaning inside the vagina with soap or douching is good',f:false,eb:'মিথ। যোনি নিজেই পরিষ্কার থাকে; ভেতরে কিছু লাগালে ভারসাম্য নষ্ট হয়ে সংক্রমণ বাড়ে।',ee:'Myth. The vagina cleans itself; putting things inside upsets the balance and raises infection risk.'},{sb:'UTI-তে জ্বর ও কোমরব্যথা কিডনি সংক্রমণের সংকেত হতে পারে',se:'Fever and flank pain with a UTI can signal kidney infection',f:true,eb:'সত্য। এমন হলে জরুরি ভিত্তিতে ডাক্তার দেখাও।',ee:'True. See a doctor urgently if this happens.'},{sb:'গর্ভাবস্থায় দ্বিগুণ খাবার খাওয়া উচিত',se:'You should eat double the food in pregnancy',f:false,eb:'মিথ। প্রয়োজন সামান্যই বাড়ে — খাবারের মানই আসল।',ee:'Myth. Needs rise only slightly — food quality is what matters.'},{sb:'Kegel ব্যায়াম পেলভিক ফ্লোর মজবুত করে',se:'Kegel exercises strengthen the pelvic floor',f:true,eb:'সত্য। প্রসব-পরবর্তী ও বয়স্ক নারীদের প্রস্রাব ধরে রাখায় বিশেষ সাহায্য করে।',ee:'True. Especially helpful for bladder control after childbirth and in older women.'}]
+};
+var COLORS=['#F472B6','#FBBF24','#FB7185','#F0ABFC','#86EFAC','#C4B5FD','#FDBA74','#F9A8D4'];
+
+/* ================= STORE ================= */
+var KEY='whg_apk_v1';
+var DB={profiles:[],activeId:null,data:{}};
+try{var raw=localStorage.getItem(KEY);if(raw)DB=JSON.parse(raw);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function uid(){return 'p'+Date.now().toString(36)+Math.floor(Math.random()*999);}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function weekKey(){var d=new Date();var onejan=new Date(d.getFullYear(),0,1);var wk=Math.ceil((((d-onejan)/86400000)+onejan.getDay()+1)/7);return d.getFullYear()+'-W'+wk;}
+function prof(){for(var i=0;i<DB.profiles.length;i++)if(DB.profiles[i].id===DB.activeId)return DB.profiles[i];return DB.profiles[0]||null;}
+function pdata(id){if(!DB.data[id])DB.data[id]={weightKg:0,weightLogs:[],sleepLogs:[],water:{},exLogs:[],notes:[],points:0,streak:0,lastDay:'',missions:{},quizBest:{},weekly:{},periodLogs:[]};var _d=DB.data[id];if(!_d.periodLogs)_d.periodLogs=[];return _d;}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2400);}
+function addPoints(n,why){var p=prof();if(!p)return;var d=pdata(p.id);d.points+=n;var wk=weekKey();d.weekly[wk]=(d.weekly[wk]||0)+n;save();}
+function esc(s){return String(s||'').replace(/</g,'&lt;');}
+
+/* ================= NAV ================= */
+function go(v){
+ if(!prof()&&v!=='onboard')v='onboard';
+ document.querySelectorAll('.view').forEach(function(el){el.classList.remove('on');});
+ var el=document.getElementById('v-'+v);if(el)el.classList.add('on');
+ document.querySelectorAll('#bottomNav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+ document.getElementById('bottomNav').style.display=prof()?'flex':'none';
+ window.scrollTo(0,0);renderAll();
+}
+
+/* ================= PROFILES ================= */
+function createProfile(first){
+ var nameEl=document.getElementById(first?'obName':'fmName'),ageEl=document.getElementById(first?'obAge':'fmAge'),wtEl=document.getElementById(first?'obWt':'fmWt');
+ var name=nameEl.value.trim(),age=parseInt(ageEl.value,10),wt=parseFloat(wtEl.value)||0;
+ if(!name){toast(L('Write the name first','আগে নাম লেখো'));return;}
+ if(!age||age<5||age>110){toast(L('Enter a valid age (5–110)','সঠিক বয়স দাও (৫–১১০)'));return;}
+ var p={id:uid(),name:name,age:age,color:COLORS[DB.profiles.length%COLORS.length]};
+ DB.profiles.push(p);DB.activeId=p.id;var d=pdata(p.id);d.weightKg=wt;save();
+ nameEl.value='';ageEl.value='';wtEl.value='';
+ toast(L('🎉 Profile created — welcome, ','🎉 প্রোফাইল তৈরি — স্বাগতম, ')+name+'!');go('home');
+}
+function switchProfile(id){DB.activeId=id;save();toast(LANG==='bn'?prof().name+'-এর ড্যাশবোর্ড খুলল':prof().name+"'s dashboard opened");go('home');}
+var delArmed=false;
+function deleteProfile(){var p=prof();if(!p)return;var b=document.getElementById('delBtn'),h=document.getElementById('delHint');
+ if(!delArmed){delArmed=true;b.textContent=L('⚠️ Tap again to confirm delete','⚠️ নিশ্চিত মুছতে আবার ট্যাপ করো');if(h)h.style.display='block';setTimeout(function(){delArmed=false;if(b)b.textContent=L('🗑 Delete this profile','🗑 এই প্রোফাইল মুছে ফেলো');if(h)h.style.display='none';},5000);return;}
+ delArmed=false;
+ DB.profiles=DB.profiles.filter(function(x){return x.id!==p.id;});delete DB.data[p.id];
+ DB.activeId=DB.profiles.length?DB.profiles[0].id:null;save();go(prof()?'family':'onboard');}
+function updateWeight(){var v=parseFloat(document.getElementById('updWt').value);if(!v||v<20||v>250){toast(L('Enter a valid weight','সঠিক ওজন দাও'));return;}var d=pdata(prof().id);d.weightKg=v;save();toast(L('Weight updated — your water target has changed','ওজন আপডেট হলো — জলের টার্গেট বদলে গেছে'));renderAll();}
+function waterTarget(){var d=pdata(prof().id);var w=d.weightKg||60;return Math.round(w*35/50)*50;}
+
+/* ================= MISSIONS ================= */
+function missionsDef(){
+ var wt=waterTarget();
+ return [
+  {k:'water',ic:'💧',t:L('Complete your water target','জলের টার্গেট পূরণ'),s:L('Drink '+wt+' ml of water today','আজ '+wt+' ml জল পান করো'),chk:function(d){return (d.water[today()]||0)>=wt;}},
+  {k:'exercise',ic:'🏃',t:L('20 minutes of movement','২০ মিনিট নড়াচড়া'),s:L('Log walking or any exercise in the Tracker','হাঁটা বা যেকোনো ব্যায়াম Tracker-এ লগ করো'),chk:function(d){var s=0;d.exLogs.forEach(function(x){if(x.date===today())s+=x.mins;});return s>=20;}},
+  {k:'sleep',ic:'😴',t:L('Log your sleep','ঘুমের লগ দাও'),s:L('Write last night\'s sleep hours in the Tracker','গতরাতের ঘুম কত ঘণ্টা — Tracker-এ লেখো'),chk:function(d){return d.sleepLogs.some(function(x){return x.date===today();});}},
+  {k:'learn',ic:'🧠',t:L('Play one Quiz round','একটা Quiz রাউন্ড খেলো'),s:L('Finish a quiz at any level in the Game Zone','Game Zone-এ যেকোনো level-এর quiz শেষ করো'),chk:function(d){return d.missions[today()]&&d.missions[today()].learn;}}
+ ];
+}
+function missionHTML(){
+ var d=pdata(prof().id);var defs=missionsDef();
+ return defs.map(function(m){var done=m.chk(d);return '<div class="mission'+(done?' done':'')+'"><span class="chk">'+(done?'✓':'')+'</span><div><b>'+m.ic+' '+m.t+'</b><small>'+m.s+(done?L(' • +10 points earned',' • +10 পয়েন্ট পেয়েছ'):'')+'</small></div></div>';}).join('');
+}
+function checkMissions(){
+ var p=prof();if(!p)return;var d=pdata(p.id);var td=today();
+ if(!d.missions[td])d.missions[td]={};
+ missionsDef().forEach(function(m){if(m.chk(d)&&!d.missions[td][m.k]){d.missions[td][m.k]=true;d.points+=10;var wk=weekKey();d.weekly[wk]=(d.weekly[wk]||0)+10;toast(L('🎯 Mission complete: ','🎯 মিশন সম্পূর্ণ: ')+m.t+' (+10)');}});
+ var doneCount=missionsDef().filter(function(m){return m.chk(d);}).length;
+ if(doneCount===4&&d.lastDay!==td){var y=new Date(Date.now()-86400000);var yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');d.streak=(d.lastDay===yk)?d.streak+1:1;d.lastDay=td;}
+ save();
+}
+
+/* ================= TRACKER ================= */
+function addWater(ml){var d=pdata(prof().id);d.water[today()]=(d.water[today()]||0)+ml;save();checkMissions();toast('💧 +'+ml+' ml '+L('added','যোগ হলো'));renderAll();}
+function logWeight(){var v=parseFloat(document.getElementById('tWeight').value);if(!v){toast(L('Enter the weight','ওজন লেখো'));return;}var d=pdata(prof().id);d.weightLogs.push({date:today(),kg:v});d.weightKg=v;addPoints(2);document.getElementById('tWeight').value='';toast(L('⚖️ Weight logged (+2)','⚖️ ওজন লগ হলো (+2)'));renderAll();}
+function logSleep(){var v=parseFloat(document.getElementById('tSleep').value);if(!v&&v!==0){toast(L('Enter the hours','ঘণ্টা লেখো'));return;}var d=pdata(prof().id);d.sleepLogs.push({date:today(),h:v});addPoints(2);document.getElementById('tSleep').value='';checkMissions();toast(L('😴 Sleep logged (+2)','😴 ঘুম লগ হলো (+2)'));renderAll();}
+function logExercise(){var n=document.getElementById('tExName').value.trim()||L('Exercise','ব্যায়াম');var m=parseInt(document.getElementById('tExMin').value,10);if(!m){toast(L('Enter the minutes','মিনিট লেখো'));return;}var d=pdata(prof().id);d.exLogs.push({date:today(),name:n,mins:m});addPoints(2);document.getElementById('tExName').value='';document.getElementById('tExMin').value='';checkMissions();toast(L('🏃 Exercise logged (+2)','🏃 ব্যায়াম লগ হলো (+2)'));renderAll();}
+function logNote(){var v=document.getElementById('tNote').value.trim();if(!v){toast(L('Write something first','কিছু লেখো'));return;}var d=pdata(prof().id);d.notes.unshift({date:today(),text:v});document.getElementById('tNote').value='';save();toast(L('📝 Note saved','📝 নোট সেভ হলো'));renderAll();}
+function chartSVG(logs){
+ if(logs.length<2)return '<p class="empty">'+L('Log weight on at least 2 days to see the chart.','চার্ট দেখতে অন্তত ২ দিনের ওজন লগ করো।')+'</p>';
+ var pts=logs.slice(-14);var vals=pts.map(function(x){return x.kg;});var mn=Math.min.apply(null,vals)-1,mx=Math.max.apply(null,vals)+1;
+ var W=320,H=110;var step=W/(pts.length-1);
+ var line=pts.map(function(x,i){return (i*step).toFixed(1)+','+(H-((x.kg-mn)/(mx-mn))*H).toFixed(1);}).join(' ');
+ return '<svg viewBox="0 0 '+W+' '+(H+18)+'" style="width:100%"><polyline points="'+line+'" fill="none" stroke="#F472B6" stroke-width="2.5" stroke-linejoin="round"/>'+pts.map(function(x,i){return '<circle cx="'+(i*step)+'" cy="'+(H-((x.kg-mn)/(mx-mn))*H)+'" r="3.5" fill="#FBBF24"/>';}).join('')+'<text x="0" y="'+(H+15)+'" fill="#94A3B8" font-size="10">'+pts[0].date.slice(5)+' → '+pts[pts.length-1].date.slice(5)+' • '+L('latest ','সর্বশেষ ')+pts[pts.length-1].kg+' kg</text></svg>';
+}
+
+/* ================= PERIOD TRACKER ================= */
+function logPeriod(){
+ var v=document.getElementById('pStart').value;
+ if(!v){toast(L('Pick the start date first','আগে শুরুর তারিখ বেছে নাও'));return;}
+ var d=pdata(prof().id);
+ if(d.periodLogs.indexOf(v)>=0){toast(L('That date is already logged','এই তারিখ ইতিমধ্যে লগ করা আছে'));return;}
+ d.periodLogs.push(v);d.periodLogs.sort();addPoints(2);save();
+ toast(L('🌸 Period logged (+2)','🌸 পিরিয়ড লগ হলো (+2)'));renderPeriod();renderAll(false);
+}
+function removePeriod(v){
+ var d=pdata(prof().id);d.periodLogs=d.periodLogs.filter(function(x){return x!==v;});save();
+ toast(L('Log removed','লগ মুছে ফেলা হলো'));renderPeriod();renderAll(false);
+}
+function renderPeriod(){
+ var st=document.getElementById('periodStats'),lg=document.getElementById('periodLogs');
+ if(!st||!lg||!prof())return;
+ var inp=document.getElementById('pStart');if(inp&&!inp.value)inp.value=today();
+ var logs=pdata(prof().id).periodLogs.slice().sort();
+ if(!logs.length){st.innerHTML='<p class="empty">'+L('No period logged yet. Log your last period start date to begin.','এখনো পিরিয়ড লগ হয়নি। শেষ পিরিয়ডের শুরুর তারিখ লগ করে শুরু করো।')+'</p>';lg.innerHTML='';return;}
+ var gaps=[],i;
+ for(i=1;i<logs.length;i++){var g=Math.round((new Date(logs[i])-new Date(logs[0]))/86400000);gaps.push(Math.round((new Date(logs[i])-new Date(logs[i-1]))/86400000));}
+ var avg=gaps.length?Math.round(gaps.reduce(function(a,b){return a+b;},0)/gaps.length):null;
+ var use=avg||28;
+ var last=logs[logs.length-1];
+ var nx=new Date(last);nx.setDate(nx.getDate()+use);
+ var nxStr=nx.getFullYear()+'-'+String(nx.getMonth()+1).padStart(2,'0')+'-'+String(nx.getDate()).padStart(2,'0');
+ st.innerHTML='<div class="logrow"><span>'+L('Last period start','শেষ পিরিয়ড শুরু')+'</span><b>'+last+'</b></div>'
+  +'<div class="logrow"><span>'+L('Average cycle length','গড় চক্রের দৈর্ঘ্য')+'</span><b>'+(avg?avg+' '+L('days (from '+gaps.length+' logged cycles)','দিন ('+gaps.length+'টি লগ করা চক্র থেকে)'):L('Not enough logs yet','এখনো যথেষ্ট লগ নেই'))+'</b></div>'
+  +'<div class="logrow"><span>'+L('Next period — ESTIMATE','পরের পিরিয়ড — অনুমান')+'</span><b style="color:var(--teal)">≈ '+nxStr+'</b></div>'
+  +(avg?'':'<p style="font-size:12px;color:var(--amber)">'+L('⚠️ This estimate uses the common 28-day average because there are not enough logs yet. Log at least 2 period starts for an estimate from your own cycle.','⚠️ যথেষ্ট লগ না থাকায় এই অনুমান সাধারণ ২৮ দিনের গড় দিয়ে করা। নিজের চক্র থেকে অনুমান পেতে অন্তত ২টি পিরিয়ড শুরুর তারিখ লগ করো।')+'</p>');
+ lg.innerHTML=logs.slice(-5).reverse().map(function(x){return '<div class="logrow"><span>🌸 '+x+'</span><button class="btn ghost small" style="min-height:32px;padding:2px 10px" onclick="removePeriod(\''+x+'\')">✕</button></div>';}).join('');
+}
+
+/* ================= QUIZ ================= */
+var quizLv=1,quizIdx=0,quizScore=0,quizAnswered=false;
+function setQuizLevel(lv){quizLv=lv;quizIdx=0;quizScore=0;quizAnswered=false;
+ document.querySelectorAll('#quizTabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.lv===lv);});renderQuiz();}
+function renderQuiz(){
+ var box=document.getElementById('quizBox');if(!box)return;
+ var d=pdata(prof().id);var best=d.quizBest[quizLv];
+ document.getElementById('quizBest').textContent=best!==undefined?(L('Your best score at this level: ','এই level-এ তোমার সেরা স্কোর: ')+best+'/'+QUIZ[quizLv].length):L('You have not played this level yet. +5 points per correct answer.','এই level এখনো খেলোনি। সঠিক উত্তরে +5 পয়েন্ট।');
+ var qs=QUIZ[quizLv];
+ if(quizIdx>=qs.length){box.innerHTML='<div class="stmt">🏁 '+L('Round over!','রাউন্ড শেষ!')+'</div><p>'+L('Score: ','স্কোর: ')+'<b style="color:var(--amber);font-size:20px">'+quizScore+' / '+qs.length+'</b></p><p style="color:var(--mut);font-size:13px">'+(quizScore===qs.length?L('Great! Try the next level.','দারুণ! পরের level চেষ্টা করো।'):quizScore>=qs.length/2?L('Good! Read the explanations to get stronger.','ভালো! ব্যাখ্যাগুলো পড়লে আরও পোক্ত হবে।'):L('Read the explanations and try again — that is how learning happens.','ব্যাখ্যাগুলো পড়ে আবার চেষ্টা করো — এভাবেই শেখা হয়।'))+'</p><button class="btn" onclick="setQuizLevel('+quizLv+')">'+L('Play again','আবার খেলো')+'</button>';return;}
+ var q=qs[quizIdx];
+ box.innerHTML='<span class="pill" style="background:#4A044E;color:#F0ABFC">'+L('Question ','প্রশ্ন ')+(quizIdx+1)+' / '+qs.length+' • '+L('Score ','স্কোর ')+quizScore+'</span><div class="stmt">“'+(LANG==='bn'?q.sb:q.se)+'”</div>'+(quizAnswered?'<p style="background:#22102A;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-size:14px;line-height:1.6">'+(LANG==='bn'?q.eb:q.ee)+'</p><button class="btn" style="width:100%" onclick="nextQ()">'+L('Next question →','পরের প্রশ্ন →')+'</button>':'<div class="qbtns"><button style="background:#065F46" onclick="answerQ(true)">'+L('✓ True','✓ সত্যি')+'</button><button style="background:#7F1D2E" onclick="answerQ(false)">'+L('✗ Myth','✗ মিথ')+'</button></div>');
+}
+function answerQ(v){var q=QUIZ[quizLv][quizIdx];quizAnswered=true;
+ if(v===q.f){quizScore++;addPoints(5);toast(L('✅ Correct! +5 points','✅ সঠিক! +5 পয়েন্ট'));}else toast(L('❌ Wrong — read the explanation','❌ ভুল — ব্যাখ্যাটা পড়ো'));
+ var d=pdata(prof().id);if(!d.missions[today()])d.missions[today()]={};save();renderQuiz();}
+function nextQ(){quizIdx++;quizAnswered=false;
+ if(quizIdx>=QUIZ[quizLv].length){var d=pdata(prof().id);if(d.quizBest[quizLv]===undefined||quizScore>d.quizBest[quizLv])d.quizBest[quizLv]=quizScore;
+  if(!d.missions[today()])d.missions[today()]={};d.missions[today()].learn=true;save();checkMissions();}
+ renderQuiz();renderAll(false);}
+
+/* ================= FINDER ================= */
+function runFinder(){
+ var z=document.getElementById('fZone').value;
+ var list=PROBLEMS.filter(function(p){return p.z===z;});
+ document.getElementById('finderOut').innerHTML='<p style="font-size:13px;color:var(--amber);margin-top:12px">'+L('⚠️ This is not a diagnosis — read the information below, act if it matches, and see a doctor if in doubt:','⚠️ এটি diagnosis নয় — নিচের তথ্যগুলো পড়ে দেখো, মিল পেলে সেই অনুযায়ী ব্যবস্থা নাও, সন্দেহ থাকলে ডাক্তার দেখাও:')+'</p>'+(list.length?list.map(function(p){return probCard(p);}).join(''):'<p class="empty">'+L('Nothing found.','কিছু পাওয়া যায়নি।')+'</p>');
+ bindProbs();
+}
+
+/* ================= RENDER ================= */
+function probCard(p){
+ var z=ZONES.filter(function(x){return x.id===p.z;})[0];
+ return '<div class="prob" id="prob-'+p.id+'"><button class="prob-head" onclick="this.parentNode.classList.toggle(\'open\')"><span class="pill" style="background:'+z.c+'22;color:'+z.c+'">'+zn(z)+'</span><b>'+((typeof LANG!=='undefined'&&LANG==='en'&&PEN[p.id])?PEN[p.id]:p.t)+'</b><span style="margin-left:auto">▾</span></button><div class="prob-body"><h4>'+L('🔬 Real cause','🔬 আসল কারণ')+'</h4><p>'+p.cause+'</p><h4>'+L('✅ What actually works','✅ যেটা সত্যিই কাজ করে')+'</h4><ul>'+p.works.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><h4>'+L('🚫 What does not work','🚫 যেটা কাজ করে না')+'</h4><ul>'+p.doesnt.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="redbox"><b>'+L('🚨 When a doctor is urgent:','🚨 কখন ডাক্তার জরুরি:')+'</b><ul style="margin:4px 0">'+p.red.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div></div>';
+}
+function bindProbs(){}
+function renderProblems(){
+ var q=(document.getElementById('probSearch').value||'').trim();
+ var list=PROBLEMS.filter(function(p){return !q||p.t.indexOf(q)>=0||p.cause.indexOf(q)>=0;});
+ document.getElementById('probList').innerHTML=list.length?list.map(probCard).join(''):'<p class="empty">'+L('Nothing found with that word — try another word.','এই নামে কিছু পাওয়া যায়নি — অন্য শব্দে খোঁজো।')+'</p>';
+}
+var zoneSel='face';
+function renderBody(){
+ document.getElementById('zoneBtns').innerHTML=ZONES.map(function(z){var c=PROBLEMS.filter(function(p){return p.z===z.id;}).length;return '<button class="zone-btn'+(zoneSel===z.id?' on':'')+'" onclick="zoneSel=\''+z.id+'\';renderBody()"><span>'+zn(z)+'</span><span class="pill" style="background:'+z.c+'22;color:'+z.c+'">'+(LANG==='bn'?c+'টি সমস্যা':c+' problems')+'</span></button>';}).join('');
+ document.getElementById('zoneProblems').innerHTML=PROBLEMS.filter(function(p){return p.z===zoneSel;}).map(probCard).join('');
+}
+function renderAll(quizToo){
+ var p=prof();if(!p){return;}
+ var d=pdata(p.id);
+ document.getElementById('chipAv').textContent=p.name.charAt(0);document.getElementById('chipAv').style.background=p.color;
+ document.getElementById('chipName').textContent=p.name+' • '+p.age+' '+L('yrs','বছর');
+ var hr=new Date().getHours();var g=hr<12?L('Good morning','সুপ্রভাত'):hr<17?L('Good afternoon','শুভ দুপুর'):hr<21?L('Good evening','শুভ সন্ধ্যা'):L('Good night','শুভ রাত্রি');
+ document.getElementById('greet').textContent=g+', '+p.name+'! 👋';
+ var ageG=AGES[p.age<20?0:p.age<30?1:p.age<40?2:p.age<50?3:4];
+ document.getElementById('heroSub').textContent=L('Your age focus: ','তোমার বয়সের ফোকাস: ')+(LANG==='bn'?ageG.t:ageG.te)+L(' — details in the Learn section.',' — বিস্তারিত Learn সেকশনে।');
+ document.getElementById('stPoints').textContent=d.points;
+ document.getElementById('stStreak').textContent=d.streak;
+ document.getElementById('stWater').textContent=d.water[today()]||0;
+ checkMissions();
+ var doneN=missionsDef().filter(function(m){return m.chk(d);}).length;
+ var pct=Math.round(doneN/4*100);
+ document.getElementById('ringPct').textContent=pct+'%';
+ document.getElementById('ringC').style.strokeDashoffset=301.6-(301.6*pct/100);
+ document.getElementById('homeMissions').innerHTML=missionHTML();
+ document.getElementById('gameMissions').innerHTML=missionHTML();
+ document.getElementById('missionDate').textContent=today();
+ document.getElementById('waterTargetTxt').textContent=waterTarget()+' ml';
+ /* family */
+ document.getElementById('famGrid').innerHTML=DB.profiles.map(function(x){var xd=pdata(x.id);return '<button class="fam-card'+(x.id===DB.activeId?' active':'')+'" onclick="switchProfile(\''+x.id+'\')"><span class="avatar" style="background:'+x.color+'">'+esc(x.name.charAt(0))+'</span><b>'+esc(x.name)+'</b><span>'+x.age+' '+L('yrs','বছর')+' • ⭐ '+xd.points+' '+L('points','পয়েন্ট')+' • 🔥 '+xd.streak+' '+L('days','দিন')+'</span>'+(x.id===DB.activeId?'<div><span class="pill" style="background:#831843;color:#F9A8D4;margin-top:8px">'+L('Active now','এখন সক্রিয়')+'</span></div>':'')+'</button>';}).join('');
+ document.getElementById('curProfBox').innerHTML='<p style="margin:0">'+L('Currently: ','বর্তমানে: ')+'<b>'+esc(p.name)+'</b> • '+p.age+' '+L('yrs','বছর')+' • '+L('Weight ','ওজন ')+(d.weightKg?d.weightKg+' kg':L('not given','দেওয়া নেই'))+'</p>';
+ /* tracker */
+ document.getElementById('weightChart').innerHTML=chartSVG(d.weightLogs);
+ document.getElementById('weightLogs').innerHTML=d.weightLogs.slice(-5).reverse().map(function(x){return '<div class="logrow"><span>'+x.date+'</span><b>'+x.kg+' kg</b></div>';}).join('')||'<p class="empty">'+L('No weight logged yet.','এখনো ওজন লগ হয়নি।')+'</p>';
+ document.getElementById('todayWater').textContent=(d.water[today()]||0)+' ml';
+ document.getElementById('todayWaterT').textContent=waterTarget()+' ml';
+ document.getElementById('waterBar').style.width=Math.min(100,Math.round((d.water[today()]||0)/waterTarget()*100))+'%';
+ document.getElementById('sleepLogs').innerHTML=d.sleepLogs.slice(-5).reverse().map(function(x){return '<div class="logrow"><span>'+x.date+'</span><b>'+x.h+' '+L('hrs','ঘণ্টা')+'</b></div>';}).join('')||'<p class="empty">'+L('No sleep logged yet.','এখনো ঘুম লগ হয়নি।')+'</p>';
+ document.getElementById('exLogs').innerHTML=d.exLogs.slice(-5).reverse().map(function(x){return '<div class="logrow"><span>'+x.date+' • '+esc(x.name)+'</span><b>'+x.mins+' '+L('min','মিনিট')+'</b></div>';}).join('')||'<p class="empty">'+L('No exercise logged yet.','এখনো ব্যায়াম লগ হয়নি।')+'</p>';
+ document.getElementById('noteLogs').innerHTML=d.notes.slice(0,5).map(function(x){return '<div class="logrow"><span>'+x.date+'</span><span style="color:var(--txt)">'+esc(x.text)+'</span></div>';}).join('');
+ /* leaderboard */
+ var wk=weekKey();
+ var rows=DB.profiles.map(function(x){return {p:x,pts:pdata(x.id).weekly[wk]||0};}).sort(function(a,b){return b.pts-a.pts;});
+ var top=rows[0];
+ document.getElementById('winnerBox').innerHTML=(top&&top.pts>0)?'<div class="winner">👑 <b>'+L('Healthiest of the Week (so far): ','সপ্তাহের সেরা স্বাস্থ্যবান (এখন পর্যন্ত): ')+esc(top.p.name)+'</b> — '+top.pts+' '+L('points! The final winner is declared at week\'s end.','পয়েন্ট! সপ্তাহ শেষে চূড়ান্ত বিজয়ী ঘোষণা হবে।')+'</div>':'';
+ document.getElementById('lbBox').innerHTML=rows.map(function(r,i){return '<div class="lb-row"><span>'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':'•')+'</span><span class="avatar" style="background:'+r.p.color+';width:30px;height:30px;font-size:13px">'+esc(r.p.name.charAt(0))+'</span><b>'+esc(r.p.name)+'</b><span class="pts">'+r.pts+' ⭐</span></div>';}).join('');
+ renderBody();renderProblems();
+ if(quizToo!==false)renderQuiz();
+}
+
+/* ================= STATIC LISTS (bilingual data render) ================= */
+function renderMyths(){
+ document.getElementById('mythList').innerHTML=MYTHS.map(function(m){return '<div class="myth"><div class="m">❌ '+L('Myth: ','মিথ: ')+'“'+(LANG==='bn'?m.mb:m.me)+'”</div><div class="f">✅ '+(LANG==='bn'?m.vb:m.ve)+':</div><p style="margin:4px 0 0">'+(LANG==='bn'?m.eb:m.ee)+'</p></div>';}).join('');
+}
+function renderFinderZones(){
+ document.getElementById('fZone').innerHTML=ZONES.map(function(z){return '<option value="'+z.id+'">'+zn(z)+'</option>';}).join('');
+}
+var ageIdx=1;
+function renderAge(){
+ document.getElementById('ageTabs').innerHTML=AGES.map(function(a,i){return '<button class="'+(i===ageIdx?'on':'')+'" onclick="ageIdx='+i+';renderAge()">'+a.a+'</button>';}).join('');
+ var a=AGES[ageIdx];
+ document.getElementById('ageBody').innerHTML='<h4 style="margin:10px 0 4px">'+(LANG==='bn'?a.a+' বছর — '+a.t:a.a+' years — '+a.te)+'</h4><ul style="color:#CBD5E1;line-height:1.8;font-size:14px;padding-left:20px">'+(LANG==='bn'?a.pts:a.ptse).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+ document.getElementById('routineBody').innerHTML=AGES.map(function(x){return '<p style="font-size:14px"><b style="color:var(--teal)">'+x.a+':</b> '+(LANG==='bn'?x.r:x.re)+'</p>';}).join('');
+}
+function renderLearnEx(){
+ document.getElementById('exList').innerHTML=EXERCISES.map(function(e){return '<details><summary>'+(LANG==='bn'?e.n:e.ne)+' <span style="color:var(--mut);font-weight:400;font-size:13px">— '+(LANG==='bn'?e.for:e.fore)+'</span></summary><ol style="color:#CBD5E1;line-height:1.8;font-size:14px">'+(LANG==='bn'?e.steps:e.stepse).map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol></details>';}).join('');
+}
+
+
+/* ================= LANGUAGE ================= */
+var LANG='en';
+try{var _lg=localStorage.getItem('whg_lang_v1');if(_lg==='bn'||_lg==='en')LANG=_lg;}catch(e){}
+function L(en,bn){return LANG==='bn'?bn:en;}
+function toggleLang(){LANG=(LANG==='en')?'bn':'en';try{localStorage.setItem('whg_lang_v1',LANG);}catch(e){}location.reload();}
+/* Bengali -> English substring map applied to the existing Bengali UI when LANG=en */
+var I18N=[
+['নারীর শরীর • মন • অভ্যাস — সম্পূর্ণ গাইড',"Women's body • mind • habits — the complete guide"],
+['স্বাগতম!','Welcome!'],
+['শুরু করতে শুধু তোমার','To start, just enter your'],
+['নাম আর বয়স','name and age'],
+['দাও — কোনো পাসওয়ার্ড লাগবে না। পরে','— no password needed. Later, in the'],
+['সেকশনে পরিবারের সবার আলাদা প্রোফাইল বানাতে পারবে, প্রত্যেকের নিজের ড্যাশবোর্ড আর ট্র্যাকিংসহ। সব তথ্য এই ফোনেই সেভ থাকবে।','section you can add a separate profile for everyone in the family, each with their own dashboard and tracking. All data stays saved on this phone.'],
+['তোমার প্রোফাইল বানাও','Create your profile'],
+['নাম','Name'],['বয়স (বছর)','Age (years)'],['বয়স','Age'],
+['ওজন (kg) — জলের টার্গেট হিসাবের জন্য, পরে বদলানো যাবে','Weight (kg) — used for your water target, changeable later'],
+['ওজন (kg) — ঐচ্ছিক','Weight (kg) — optional'],
+['শুরু করো →','Start →'],
+['এই অ্যাপ ডাক্তারি পরামর্শের বিকল্প নয় — সাধারণ স্বাস্থ্য তথ্যের জন্য। সমস্যা গুরুতর হলে ডাক্তার দেখাও।','This app is not a substitute for medical advice — it is general health information. See a doctor for serious problems.'],
+['যেমন: দেবজিৎ','e.g. Your name'],['যেমন: 20','e.g. 20'],['যেমন: 62','e.g. 62'],['যেমন: 48','e.g. 48'],['যেমন: 70','e.g. 70'],['যেমন: বাবা / মা / ভাই','e.g. Father / Mother / Brother'],
+['আজকের ছোট ছোট অভ্যাসই আগামী দিনের সুস্থ শরীর।',"Today's small habits build tomorrow's healthy body."],
+['মোট পয়েন্ট','Total points'],['দিনের স্ট্রিক','Day streak'],['আজকের জল (ml)','Water today (ml)'],
+['আজকের মিশন','Today\'s Missions'],['আজকের ৪ মিশন','Today\'s 4 Missions'],
+['৪টা মিশন শেষ করলেই','Finish all 4 missions for'],
+['আর স্ট্রিক বাড়বে। বিস্তারিত Game Zone-এ।','and a longer streak. Details in the Game Zone.'],
+['আজ সম্পূর্ণ','done today'],
+['দ্রুত যাও','Quick go'],
+['শরীরের ম্যাপ — জায়গা ধরে সমস্যা','Body map — problems by area'],
+['১৭টি সমস্যার লাইব্রেরি','Library of 17 problems'],
+['ওজন • ঘুম • জল ট্র্যাকার','Weight • Sleep • Water tracker'],
+['বয়স গাইড','age guide'],
+['মনে রাখো:','Remember:'],
+['এই অ্যাপের তথ্য সাধারণ শিক্ষার জন্য, রোগ নির্ণয় বা চিকিৎসা নয়। লাল-পতাকা (red flag) লক্ষণ দেখলে দেরি না করে ডাক্তার দেখাও।','The information in this app is for general education, not diagnosis or treatment. If you see red-flag symptoms, see a doctor without delay.'],
+['পরিবারের প্রোফাইল','Family profiles'],
+['একটা অ্যাকাউন্টেই সবার আলাদা প্রোফাইল। যার কার্ডে ট্যাপ করবে, তার ড্যাশবোর্ড, তার ট্র্যাকিং, তার পয়েন্ট খুলবে।','Separate profiles for everyone in one account. Tap a card to open that person\'s dashboard, tracking and points.'],
+['নতুন সদস্য যোগ করো','Add a new member'],['সদস্য যোগ করো','Add member'],
+['বর্তমান প্রোফাইল','Current profile'],
+['ওজন আপডেট করো (kg) — জলের টার্গেট বদলাবে','Update weight (kg) — your water target will change'],
+['সেভ','Save'],['এই প্রোফাইল মুছে ফেলো','Delete this profile'],
+['সত্যিই মুছতে চাইলে বোতামটা আবার ট্যাপ করো — প্রোফাইলের সব লগ মুছে যাবে।','Tap the button again to really delete — all logs of this profile will be erased.'],
+['বছর •','years •'],['পয়েন্ট •','points •'],['দিন','days'],['এখন সক্রিয়','Active now'],['বর্তমানে:','Currently:'],['ওজন','Weight'],['দেওয়া নেই','not given'],
+['শরীরের ম্যাপ','Body Explorer — body map'],
+['শরীরের যে জায়গায় সমস্যা, সেই জোনে ট্যাপ করো — ওই অংশের সব সমস্যা নিচে খুলবে।','Tap the zone where you have a problem — all problems of that area open below.'],
+['টি সমস্যা',' problems'],
+['সমস্যার লাইব্রেরি','Problem Library'],
+['প্রতিটা সমস্যায়: আসল কারণ (বিজ্ঞান), যেটা সত্যিই কাজ করে, যেটা কাজ করে না, আর কখন ডাক্তার জরুরি।','For every problem: the real cause (science), what actually works, what does not, and when a doctor is urgent.'],
+['সমস্যা খোঁজো… যেমন: ব্রণ, ঘুম, চুল','Search problems… e.g. acne, sleep, hair'],
+['এখানকার remedy ঘরোয়া/জীবনযাত্রা-ভিত্তিক সাধারণ তথ্য। ওষুধের নাম বা ডোজ এখানে দেওয়া হয়নি — ওষুধ লাগলে ডাক্তারের পরামর্শ নাও।','The remedies here are home/lifestyle-based general information. No medicine names or doses are given — consult a doctor if you need medicine.'],
+['রোজের স্বাস্থ্যকর কাজ = পয়েন্ট। যত জানবে, quiz তত কঠিন হবে। পরিবারের মধ্যে সপ্তাহের সেরা হবে “সপ্তাহের সেরা স্বাস্থ্যবান”।','Healthy daily actions = points. The more you know, the harder the quiz gets. The family\'s best of the week becomes "Healthiest of the Week".'],
+['তোমার জলের টার্গেট:','Your water target:'],
+['(ওজন × ৩৫ ml হিসাবে)। জল খেয়ে Tracker বা নিচের বোতামে যোগ করো।','(weight × 35 ml). Drink water and add it in the Tracker or with the button below.'],
+['জল 💧','Water 💧'],['Tracker খোলো','Open Tracker'],
+['সত্যি নাকি মিথ? — Quiz','True or Myth? — Quiz'],
+['সহজ','Easy'],['মাঝারি','Medium'],['কঠিন','Hard'],
+['এই সপ্তাহ','This week'],
+['পয়েন্ট আসে: মিশন শেষ (+10 করে), quiz-এর সঠিক উত্তর (+5), ট্র্যাকারে লগ (+2)। সপ্তাহ শেষে সবচেয়ে বেশি পয়েন্টধারীই বিজয়ী।','Points come from: finishing missions (+10 each), correct quiz answers (+5), tracker logs (+2). The highest scorer at week\'s end wins.'],
+['সব লগ শুধু এই ফোনেই সেভ থাকে। নিয়মিত লগ করলেই নিজের পরিবর্তন চোখে দেখা যায়।','All logs are saved only on this phone. Log regularly to see your own change.'],
+['আজকের ওজন (kg)','Today\'s weight (kg)'],['যোগ করো','Add'],
+['আজ পান করেছ:','Drank today:'],['টার্গেট','Target'],
+['গতরাতে কত ঘণ্টা ঘুম?','How many hours did you sleep last night?'],
+['ঘণ্টা','hours'],
+['ব্যায়ামের নাম','Exercise name'],['সময় (মিনিট)','Duration (minutes)'],
+['যেমন: হাঁটা, পুশ-আপ','e.g. Walking, Push-ups'],['যেমন: 20','e.g. 20'],
+['নোট / কেমন লাগছে','Note / How you feel'],
+['আজ শরীর-মন কেমন? যেকোনো লক্ষণ বা অনুভূতি লিখে রাখো…','How are body and mind today? Write down any symptom or feeling…'],
+['নোট সেভ করো','Save note'],
+['চার্ট দেখতে অন্তত ২ দিনের ওজন লগ করো।','Log weight on at least 2 days to see the chart.'],
+['এখনো ওজন লগ হয়নি।','No weight logged yet.'],['এখনো ঘুম লগ হয়নি।','No sleep logged yet.'],['এখনো ব্যায়াম লগ হয়নি।','No exercise logged yet.'],
+['মিনিট','min'],
+['শেখা — Learn','Learn'],
+['সমস্যা খোঁজার হেল্পার','Problem Finder helper'],
+['কয়েকটা প্রশ্নের উত্তরে মিলিয়ে সম্ভাব্য তথ্যের পেজ সাজেস্ট করবে।','Answer a few questions and it suggests the information pages that may match.'],
+['এটা কোনো diagnosis (রোগ নির্ণয়) নয়','This is NOT a diagnosis'],
+['— শুধু পড়ার দিকনির্দেশ।','— only a reading guide.'],
+['কোন জায়গায় সমস্যা?','Where is the problem?'],['সবচেয়ে বড় উপসর্গ','Main symptom'],['— বেছে নাও —','— Choose —'],
+['ব্যথা / জ্বালা','Pain / burning'],['চুলকানি / দাগ / ফুসকুড়ি','Itching / spots / rash'],['ক্লান্তি / দুর্বল লাগা','Tiredness / weakness'],['ঘুম আসে না / মন খারাপ','Cannot sleep / low mood'],['হজমের গণ্ডগোল','Digestive trouble'],['দুশ্চিন্তা / ভুল ধারণা নিয়ে ভয়','Worry / fear from myths'],
+['খুঁজে দেখাও','Find for me'],
+['এটি diagnosis নয় — নিচের তথ্যগুলো পড়ে দেখো, মিল পেলে সেই অনুযায়ী ব্যবস্থা নাও, সন্দেহ থাকলে ডাক্তার দেখাও:','This is not a diagnosis — read the information below, act if it matches, and see a doctor if in doubt:'],
+['১২টি','— 12'],
+['বয়স অনুযায়ী গাইড','Age-wise Guide'],['বয়স অনুযায়ী','by age'],
+['শেষ কথা:','Final word:'],
+['শরীরের যেকোনো লক্ষণ ২–৩ সপ্তাহের বেশি থাকলে, বাড়তে থাকলে, বা red-flag লক্ষণ থাকলে — অ্যাপ নয়, সরাসরি ডাক্তার। নিজে নিজে অ্যান্টিবায়োটিক বা স্টেরয়েড ক্রিম ব্যবহার কোরো না।','If any symptom lasts more than 2–3 weeks, keeps growing, or has red-flag signs — go straight to a doctor, not the app. Do not use antibiotics or steroid creams on your own.'],
+['হোম','Home'],['শরীর','Body'],['সমস্যা','Problems'],['গেম','Game'],['ট্র্যাকার','Tracker'],['শেখা','Learn'],
+['প্রোফাইল','Profile'],
+['সুপ্রভাত','Good morning'],['শুভ দুপুর','Good afternoon'],['শুভ সন্ধ্যা','Good evening'],['শুভ রাত্রি','Good night'],
+['তোমার বয়সের ফোকাস:','Your age focus:'],['— বিস্তারিত Learn সেকশনে।','— details in the Learn section.'],
+['জলের টার্গেট পূরণ','Complete the water target'],['আজ ','Today '],[' ml জল পান করো',' ml of water'],
+['২০ মিনিট নড়াচড়া','20 minutes of movement'],['হাঁটা বা যেকোনো ব্যায়াম Tracker-এ লগ করো','Log walking or any exercise in the Tracker'],
+['ঘুমের লগ দাও','Log your sleep'],['গতরাতের ঘুম কত ঘণ্টা — Tracker-এ লেখো','Write last night\'s sleep hours in the Tracker'],
+['একটা Quiz রাউন্ড খেলো','Play one Quiz round'],['Game Zone-এ যেকোনো level-এর quiz শেষ করো','Finish a quiz at any level in the Game Zone'],
+['পয়েন্ট পেয়েছ','points earned'],
+['আসল কারণ','Real cause'],['যেটা সত্যিই কাজ করে','What actually works'],['যেটা কাজ করে না','What does not work'],['কখন ডাক্তার জরুরি:','When a doctor is urgent:'],
+['মাথা ও চুল','Head & Hair'],['মুখ ও ত্বক','Face & Skin'],['মন ও ঘুম','Mind & Sleep'],['বুক ও ফিটনেস','Chest & Fitness'],['পেট ও হজম','Belly & Digestion'],['পিঠ ও পেশি','Back & Muscles'],
+['এই level-এ তোমার সেরা স্কোর:','Your best score at this level:'],['এই level এখনো খেলোনি। সঠিক উত্তরে +5 পয়েন্ট।','You have not played this level yet. +5 points per correct answer.'],
+['রাউন্ড শেষ!','Round over!'],['স্কোর:','Score:'],
+['দারুণ! পরের level চেষ্টা করো।','Great! Try the next level.'],['ভালো! ব্যাখ্যাগুলো পড়লে আরও পোক্ত হবে।','Good! Read the explanations to get stronger.'],['ব্যাখ্যাগুলো পড়ে আবার চেষ্টা করো — এভাবেই শেখা হয়।','Read the explanations and try again — that is how learning happens.'],
+['আবার খেলো','Play again'],['প্রশ্ন ','Question '],['পরের প্রশ্ন →','Next question →'],['✓ সত্যি','✓ True'],['✗ মিথ','✗ Myth'],
+['সপ্তাহের সেরা স্বাস্থ্যবান (এখন পর্যন্ত):','Healthiest of the Week (so far):'],['— সপ্তাহ শেষে চূড়ান্ত বিজয়ী ঘোষণা হবে।','— the final winner is declared at week\'s end.'],
+['পিরিয়ডের ব্যথা (Period Pain)','Period pain'],['অনিয়মিত পিরিয়ড (Irregular Periods)','Irregular periods'],['PMS — পিরিয়ডের আগের শারীরিক ও মানসিক বদল','PMS — pre-period body & mood changes'],['PCOS-এর লক্ষণ — কখন সন্দেহ করবে?','PCOS signs — when to suspect it'],['সাদা স্রাব — স্বাভাবিক নাকি সংক্রমণ?','White discharge — normal vs infection'],['প্রস্রাবের সংক্রমণ (UTI)','Urinary tract infection (UTI)'],['স্তন নিজে পরীক্ষা ও গোটা (Lump) — সচেতনতা','Breast self-check & lumps — awareness'],['রক্তস্বল্পতা (Anaemia) ও আয়রনের ঘাটতি','Anaemia & iron deficiency'],['থাইরয়েডের লক্ষণ — চেনার উপায়','Thyroid signs — how to recognise them'],['চুল পড়া (নারীদের)','Hair fall (in women)'],['হরমোনজনিত ব্রণ ও ত্বক','Acne & skin problems (hormonal)'],['গর্ভাবস্থার প্রাথমিক তথ্য ও বিপদ-সংকেত','Pregnancy basics & danger signs'],['প্রসব-পরবর্তী যত্ন (Postpartum Care)','Postpartum care'],['জন্মনিয়ন্ত্রণ — প্রাথমিক তথ্য (তথ্যমূলক)','Contraception basics (factual information)'],['মেনোপজ — কী জানা দরকার','Menopause — what to know'],['হাড়ের স্বাস্থ্য, ক্যালসিয়াম ও অস্টিওপোরোসিস','Bone health, calcium & osteoporosis'],['জরায়ুমুখের স্বাস্থ্য ও HPV টিকা — সচেতনতা','Cervical health & HPV vaccine — awareness'],
+['বয়ঃসন্ধি ও পিরিয়ডের শুরু','Puberty & first periods'],['প্রজনন বয়স — ভিত গড়ার দশক','Reproductive years — the foundation decade'],['যত্ন ও নজরদারির দশক','The care & watch decade'],['পেরিমেনোপজ — বদলের দশক','Perimenopause — the transition decade'],['মেনোপজ-পরবর্তী — সক্রিয় ও সতর্ক','Post-menopause — active & alert'],
+['বছর —','years —']
+];
+function applyI18n(){
+ var lb=document.getElementById('langBtn');if(lb)lb.textContent=(LANG==='en')?'বাংলা':'EN';
+ if(LANG!=='en')return;
+ document.documentElement.lang='en';
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+   var t=p.tagName;if(t==='SCRIPT'||t==='STYLE')return NodeFilter.FILTER_REJECT;
+   var a=p;while(a){if(a.id==='v-exercise'||a.id==='v-session')return NodeFilter.FILTER_REJECT;a=a.parentNode;}
+   return NodeFilter.FILTER_ACCEPT;}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var v=n.nodeValue;var o=v;
+   for(var i=0;i<I18N.length;i++){if(v.indexOf(I18N[i][0])>=0)v=v.split(I18N[i][0]).join(I18N[i][1]);}
+   if(v!==o)n.nodeValue=v;});
+ document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){var v=el.getAttribute('placeholder');
+   for(var i=0;i<I18N.length;i++){if(v.indexOf(I18N[i][0])>=0)v=v.split(I18N[i][0]).join(I18N[i][1]);}
+   el.setAttribute('placeholder',v);});
+}
+/* Headings/labels rendered directly from the active language (no substring map) */
+function setT(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function renderChromeText(){
+ setT('stPointsL',L('⭐ Total points','⭐ মোট পয়েন্ট'));
+ setT('stStreakL',L('🔥 Day streak','🔥 দিনের স্ট্রিক'));
+ setT('stWaterL',L('💧 Water today (ml)','💧 আজকের জল (ml)'));
+ setT('homeMissionH',L('🎯 Today\'s Missions','🎯 আজকের মিশন'));
+ setT('ringLbl',L('done today','আজ সম্পূর্ণ'));
+ var hmp=document.getElementById('homeMissionP');
+ if(hmp)hmp.innerHTML=LANG==='bn'?'৪টা মিশন শেষ করলেই <b style="color:var(--amber)">+40 পয়েন্ট</b> আর স্ট্রিক বাড়বে। বিস্তারিত Game Zone-এ।':'Finish all 4 missions to earn <b style="color:var(--amber)">+40 points</b> and grow your streak. Details in the Game Zone.';
+ setT('homeGameBtn',L('🎮 Go to Game Zone','🎮 Game Zone-এ যাও'));
+ setT('qgLearn',L('🎓 Myth vs Fact • Age Guide','🎓 Myth vs Fact • বয়স গাইড'));
+ setT('gmH',L('🎯 Today\'s 4 Missions','🎯 আজকের ৪ মিশন'));
+ setT('wtPre',L('💧 Your water target:','💧 তোমার জলের টার্গেট:'));
+ setT('wtPost',L('(weight × 35 ml). Drink water and add it in the Tracker or with the button below.','(ওজন × ৩৫ ml হিসাবে)। জল খেয়ে Tracker বা নিচের বোতামে যোগ করো।'));
+ setT('wtAddBtn',L('+250 ml Water 💧','+250 ml জল 💧'));
+ setT('wtOpenBtn',L('Open Tracker','Tracker খোলো'));
+ setT('trkWeightH',L('⚖️ Weight','⚖️ ওজন'));
+ setT('trkWaterH',L('💧 Water','💧 জল'));
+ setT('twPre',L('Drank today:','আজ পান করেছ:'));
+ setT('twMid',L('/ Target','/ টার্গেট'));
+ setT('trkSleepH',L('😴 Sleep','😴 ঘুম'));
+ setT('trkExH',L('🏃 Exercise','🏃 ব্যায়াম'));
+ setT('exNameLbl',L('Exercise name','ব্যায়ামের নাম'));
+ setT('exMinLbl',L('Duration (minutes)','সময় (মিনিট)'));
+ setT('trkNoteH',L('📝 Note / How you feel','📝 নোট / কেমন লাগছে'));
+ setT('mythH',L('⚡ Myth vs Fact — 12','⚡ Myth vs Fact — ১২টি'));
+ setT('ageGuideH',L('🎂 Age-wise Guide','🎂 বয়স অনুযায়ী গাইড'));
+ setT('routineH',L('🗓 Daily Routine — by age','🗓 Daily Routine — বয়স অনুযায়ী'));
+ setT('learnExH',L('🏋️ 8 Exercises — step by step','🏋️ ৮টি ব্যায়াম — ধাপে ধাপে'));
+ renderMyths();renderAge();renderLearnEx();renderFinderZones();
+}
+
+/* ================= EXERCISE LIBRARY (fully bilingual) ================= */
+var EXCATS=[
+ {id:'general',ic:'🏃',en:'General Exercise',bn:'সাধারণ ব্যায়াম'},
+ {id:'cardio',ic:'❤️',en:'Cardio',bn:'কার্ডিও'},
+ {id:'zumba',ic:'💃',en:'Zumba',bn:'জুম্বা'},
+ {id:'gym',ic:'🏋️',en:'Gym Workout',bn:'জিম ওয়ার্কআউট'},
+ {id:'meditation',ic:'🧘',en:'Meditation',bn:'মেডিটেশন'},
+ {id:'yoga',ic:'🌅',en:'Yoga',bn:'যোগা'}
+];
+function E(id,cat,type,en,bn,lvEn,lvBn,meta,stepsEn,stepsBn,seq){return {id:id,cat:cat,type:type,en:en,bn:bn,lvEn:lvEn,lvBn:lvBn,meta:meta,stepsEn:stepsEn,stepsBn:stepsBn,seq:seq||null};}
+var EXLIB=[
+E('jj','general','reps','Jumping Jacks','জাম্পিং জ্যাক','Beginner','শিক্ষানবিশ',{reps:30},['Stand straight, feet together, arms at your sides.','Jump, spreading your feet wide while raising arms overhead.','Jump back to the start position.','Keep a steady rhythm and land softly.'],['সোজা দাঁড়াও, পা জোড়া, হাত দুই পাশে।','লাফ দিয়ে পা ফাঁক করো আর হাত মাথার উপরে তোলো।','লাফ দিয়ে শুরুর অবস্থায় ফিরে এসো।','একই ছন্দে চালিয়ে যাও, নরমভাবে নামো।']),
+E('sq','general','reps','Bodyweight Squats','বডিওয়েট স্কোয়াট','Beginner','শিক্ষানবিশ',{reps:15},['Stand with feet shoulder-width apart.','Push hips back and bend knees like sitting on a chair.','Keep chest up and knees behind toes.','Push through heels to stand back up.'],['পা কাঁধ-সমান ফাঁক করে দাঁড়াও।','চেয়ারে বসার মতো নিতম্ব পেছনে ঠেলে হাঁটু বাঁকাও।','বুক সোজা রাখো, হাঁটু আঙুলের লাইন ছাড়াবে না।','গোড়ালিতে ভর দিয়ে উঠে দাঁড়াও।']),
+E('pu','general','reps','Push-Ups','পুশ-আপ','Intermediate','মাঝারি',{reps:12},['Hands under shoulders, body in one straight line.','Lower your chest close to the floor, elbows at 45°.','Push the floor away to come back up.','Too hard? Drop your knees and do the same motion.'],['হাত কাঁধের নিচে, শরীর এক সরলরেখায়।','বুক মেঝের কাছে নামাও, কনুই ৪৫° কোণে।','মেঝে ঠেলে উপরে ওঠো।','কঠিন লাগলে হাঁটু রেখে একইভাবে করো।']),
+E('mc','general','timer','Mountain Climbers','মাউন্টেন ক্লাইম্বার','Intermediate','মাঝারি',{secs:40},['Start in a plank position, body straight.','Drive one knee towards your chest.','Switch legs quickly, like running on the spot.','Keep hips low and core tight.'],['প্ল্যাঙ্ক অবস্থায় শুরু করো, শরীর সোজা।','এক হাঁটু বুকের দিকে টানো।','দ্রুত পা বদলাও — জায়গায় দৌড়ানোর মতো।','নিতম্ব নিচু ও পেট টান টান রাখো।']),
+E('walk','cardio','timer','Brisk Walk','দ্রুত হাঁটা','Beginner','শিক্ষানবিশ',{secs:600,steps:true},['Walk fast enough that talking is possible but singing is hard.','Swing your arms and keep your back straight.','Keep the phone in your pocket — steps are estimated from its motion.'],['এমন গতিতে হাঁটো যাতে কথা বলা যায় কিন্তু গান গাওয়া কঠিন।','হাত দুলিয়ে, পিঠ সোজা রেখে হাঁটো।','ফোন পকেটে রাখো — তার নড়াচড়া থেকে পদক্ষেপ অনুমান করা হবে।']),
+E('hk','cardio','reps','High Knees','হাই নি','Intermediate','মাঝারি',{reps:40},['Stand tall and start running in place.','Lift each knee up to hip height.','Pump your arms and stay light on your feet.'],['সোজা দাঁড়িয়ে জায়গায় দৌড় শুরু করো।','প্রতি হাঁটু কোমরের উচ্চতা পর্যন্ত তোলো।','হাত চালাও, পায়ের পাতায় হালকা থাকো।']),
+E('jog','cardio','timer','Jog in Place','জায়গায় জগিং','Beginner','শিক্ষানবিশ',{secs:180,steps:true},['Jog lightly on the spot, landing on the balls of your feet.','Keep a rhythm you can hold for the full time.','Breathe in through the nose, out through the mouth.'],['জায়গায় হালকা জগিং করো, পায়ের সামনের অংশে নামো।','পুরো সময় ধরে রাখা যায় এমন ছন্দ রাখো।','নাক দিয়ে শ্বাস নাও, মুখ দিয়ে ছাড়ো।']),
+E('burp','cardio','reps','Burpees','বার্পি','Advanced','কঠিন',{reps:10},['From standing, drop into a squat and put hands on the floor.','Jump feet back into a plank.','Jump feet forward and leap up with arms overhead.','Land softly and flow into the next rep.'],['দাঁড়ানো থেকে স্কোয়াটে নেমে মেঝেতে হাত রাখো।','পা পেছনে লাফিয়ে প্ল্যাঙ্কে যাও।','পা সামনে এনে হাত উপরে তুলে লাফ দাও।','নরমভাবে নেমে পরের রেপে যাও।']),
+E('zum1','zumba','sequence','Zumba Party Starter','জুম্বা পার্টি স্টার্টার','Beginner','শিক্ষানবিশ',{per:30},['Follow each move for 30 seconds — the app shows the next move automatically.','Smile, loosen up, and move with the beat in your head!'],['প্রতি মুভ ৩০ সেকেন্ড করে করো — অ্যাপ নিজে থেকে পরের মুভ দেখাবে।','হাসো, শরীর ছেড়ে দাও, মনে মনে বিটের তালে নাচো!'],[['Side Step Touch','সাইড স্টেপ টাচ','Step right, tap left foot beside it; step left, tap right. Arms swing with you.','ডানে পা ফেলো, বাঁ পা পাশে টাচ; বাঁয়ে পা ফেলো, ডান পা টাচ। হাত তালে দোলাও।'],['Salsa Forward-Back','সালসা সামনে-পেছনে','Step forward with right foot, rock back; repeat left. Hips sway naturally.','ডান পা সামনে ফেলে পেছনে রক করো; বাঁ পায়েও তাই। কোমর স্বাভাবিকভাবে দুলুক।'],['Grapevine','গ্রেপভাইন','Step side, cross behind, step side, tap. Travel right, then left.','পাশে পা, পেছনে ক্রস, পাশে পা, টাচ। ডানে যাও, তারপর বাঁয়ে।'],['Knee Lift Party','নি লিফট পার্টি','Lift alternate knees while pumping arms up like a party.','এক পা করে হাঁটু তোলো, হাত উপরে পাম্প করো পার্টির মতো।'],['Hip Circles','কোমর ঘোরানো','Feet wide, circle your hips big and slow, both directions.','পা ফাঁক করে কোমর বড় করে ধীরে ঘোরাও, দুই দিকেই।'],['Freestyle Cooldown','ফ্রিস্টাইল কুলডাউন','Slow side steps, roll your shoulders, breathe deep. You did it!','ধীরে সাইড স্টেপ, কাঁধ ঘোরাও, গভীর শ্বাস নাও। হয়ে গেছে!']]),
+E('zum2','zumba','sequence','Zumba Salsa Burn','জুম্বা সালসা বার্ন','Intermediate','মাঝারি',{per:30},['Faster party moves — 30 seconds each. Keep water nearby and rest if dizzy.'],['দ্রুত পার্টি মুভ — প্রতি মুভ ৩০ সেকেন্ড। কাছে জল রাখো, মাথা ঘুরলে বিশ্রাম নাও।'],[['Mambo Step','ম্যাম্বো স্টেপ','Step forward and back with the same foot, hips swinging. Alternate feet.','একই পা সামনে-পেছনে ফেলো, কোমর দোলাও। পা বদলে করো।'],['Cumbia Shuffle','কুম্বিয়া শাফল','Shuffle feet side to side with a bounce, arms in a swimming motion.','বাউন্সসহ পা পাশাপাশি শাফল করো, হাত সাঁতারের মতো চালাও।'],['Reggaeton Stomp','রেগেটন স্টম্প','Stomp right, stomp left with attitude, chest pops on the beat.','তালে ডান-বাঁ পা স্টম্প করো, বিটে বুক পপ করো।'],['Turn & Clap','ঘোরো ও তালি','Four steps turning in a circle, clap on the last beat.','চার পা ফেলে গোল হয়ে ঘোরো, শেষ বিটে তালি দাও।'],['Fast Feet','দ্রুত পা','Tiny fast steps in place, arms driving like a sprinter.','জায়গায় ছোট ছোট দ্রুত পা ফেলো, হাত স্প্রিন্টারের মতো চালাও।'],['Stretch & Breathe','স্ট্রেচ ও শ্বাস','Reach arms up, side-bend both ways, slow deep breaths.','হাত উপরে তুলে দুই পাশে ঝুঁকো, ধীরে গভীর শ্বাস নাও।']]),
+E('curl','gym','reps','Dumbbell Bicep Curls','ডাম্বেল বাইসেপ কার্ল','Beginner','শিক্ষানবিশ',{reps:12,sets:3},['Stand tall, dumbbell in each hand, elbows pinned to your sides.','Curl the weight up without swinging your body.','Lower slowly — the way down builds muscle too.','Rest 60 seconds between sets.'],['সোজা দাঁড়াও, দুই হাতে ডাম্বেল, কনুই গায়ে লাগানো।','শরীর না দুলিয়ে ওজন উপরে কার্ল করো।','ধীরে ধীরে নামাও — নামানোর অংশেও পেশি গড়ে।','সেটের মাঝে ৬০ সেকেন্ড বিশ্রাম।']),
+E('gsq','gym','reps','Goblet Squat','গবলেট স্কোয়াট','Intermediate','মাঝারি',{reps:10,sets:3},['Hold one dumbbell at your chest with both hands.','Sit hips down between your heels, chest proud.','Knees track over toes; push up through the heels.'],['একটা ডাম্বেল দুই হাতে বুকের কাছে ধরো।','নিতম্ব গোড়ালির মাঝে নামাও, বুক উঁচু রাখো।','হাঁটু আঙুলের লাইনে; গোড়ালিতে ভর দিয়ে ওঠো।']),
+E('dl','gym','reps','Dumbbell Deadlift','ডাম্বেল ডেডলিফট','Intermediate','মাঝারি',{reps:10,sets:3},['Dumbbells in front of thighs, feet hip-width.','Hinge at the hips — push your butt back, back flat.','Weights slide down your legs; squeeze glutes to stand.','Never round your lower back.'],['ডাম্বেল উরুর সামনে, পা কোমর-সমান ফাঁক।','কোমর থেকে ঝুঁকো — নিতম্ব পেছনে ঠেলো, পিঠ সোজা।','ওজন পা ঘেঁষে নামুক; নিতম্ব চেপে উঠে দাঁড়াও।','কোমরের নিচের অংশ কখনো গোল করবে না।']),
+E('plank','gym','timer','Plank Hold','প্ল্যাঙ্ক হোল্ড','Beginner','শিক্ষানবিশ',{secs:45},['Elbows under shoulders, body in one straight line.','Tighten belly and glutes; do not let hips sag.','Breathe steadily and hold until the timer ends.'],['কনুই কাঁধের নিচে, শরীর এক সরলরেখায়।','পেট ও নিতম্ব টান টান; কোমর ঝুলতে দেবে না।','স্থিরভাবে শ্বাস নিয়ে টাইমার শেষ পর্যন্ত ধরে রাখো।']),
+E('box','meditation','breath','Box Breathing','বক্স ব্রিদিং','Beginner','শিক্ষানবিশ',{cycles:6,phases:[[4,'Inhale','শ্বাস নাও'],[4,'Hold','ধরে রাখো'],[4,'Exhale','শ্বাস ছাড়ো'],[4,'Hold','থামো']]},['Sit comfortably with your back supported.','Follow the phase shown on screen — inhale, hold, exhale, hold.','If dizzy, breathe normally and stop.'],['আরাম করে বসো, পিঠে সাপোর্ট রাখো।','স্ক্রিনে দেখানো ধাপ অনুসরণ করো — শ্বাস নাও, ধরো, ছাড়ো, থামো।','মাথা ঘুরলে স্বাভাবিক শ্বাস নাও ও থেমে যাও।']),
+E('478','meditation','breath','4-7-8 Relax Breathing','৪-৭-৮ রিল্যাক্স শ্বাস','Beginner','শিক্ষানবিশ',{cycles:4,phases:[[4,'Inhale','শ্বাস নাও'],[7,'Hold','ধরে রাখো'],[8,'Exhale slowly','ধীরে ছাড়ো']]},['Sit or lie down comfortably.','Inhale quietly through the nose, exhale with a soft whoosh.','Best before sleep — it slows the heart rate down.'],['আরাম করে বসো বা শুয়ে পড়ো।','নাক দিয়ে শান্তভাবে শ্বাস নাও, মুখ দিয়ে নরম শব্দে ছাড়ো।','ঘুমের আগে সেরা — হৃদস্পন্দন ধীর করে।']),
+E('scan','meditation','timer','Body Scan Relaxation','বডি স্ক্যান রিল্যাক্সেশন','Beginner','শিক্ষানবিশ',{secs:180},['Lie down and close your eyes.','Move attention slowly from toes to head.','Wherever you find tension, breathe into it and let go.'],['শুয়ে পড়ে চোখ বন্ধ করো।','মনোযোগ ধীরে পায়ের আঙুল থেকে মাথা পর্যন্ত নিয়ে যাও।','যেখানে টান পাবে, সেখানে শ্বাস পাঠিয়ে ছেড়ে দাও।']),
+E('mind','meditation','breath','Mindful Minute','মাইন্ডফুল মিনিট','Beginner','শিক্ষানবিশ',{cycles:5,phases:[[5,'Breathe in','শ্বাস নাও'],[5,'Breathe out','শ্বাস ছাড়ো']]},['Sit still and watch your natural breath.','When the mind wanders, gently come back to the breath.','No force — just notice.'],['স্থির বসে স্বাভাবিক শ্বাস লক্ষ্য করো।','মন সরে গেলে আলতো করে শ্বাসে ফিরে এসো।','জোর নয় — শুধু লক্ষ্য করো।']),
+E('yog1','yoga','sequence','Morning Yoga Flow','সকালের যোগা ফ্লো','Beginner','শিক্ষানবিশ',{per:30},['Move slowly, breathe with each pose, never force a stretch.'],['ধীরে করো, প্রতি পোজে শ্বাস মেলাও, কখনো জোর করে টানবে না।'],[['Mountain Pose (Tadasana)','পর্বতাসন (তাড়াসন)','Stand tall, feet together, arms up, breathe deep.','সোজা দাঁড়াও, পা জোড়া, হাত উপরে, গভীর শ্বাস।'],['Forward Fold (Uttanasana)','উত্তানাসন','Fold forward from the hips, knees soft, head hanging.','কোমর থেকে সামনে ঝুঁকো, হাঁটু নরম, মাথা ঝুলিয়ে রাখো।'],['Cat-Cow','ক্যাট-কাউ','On all fours: arch the back up (cat), then dip it down (cow), with the breath.','চার হাতে-পায়ে: পিঠ উপরে গোল করো (ক্যাট), তারপর নিচে ঝোলাও (কাউ), শ্বাসের সঙ্গে।'],['Downward Dog','অধোমুখ শ্বানাসন','Hips up and back, body in an inverted V, heels reaching down.','নিতম্ব উপরে-পেছনে, শরীর উল্টো V আকারে, গোড়ালি মেঝের দিকে।'],['Warrior II','বীরভদ্রাসন II','Wide stance, front knee bent, arms stretched, gaze over front hand.','পা বড় ফাঁক, সামনের হাঁটু বাঁকানো, হাত দুই দিকে, দৃষ্টি সামনের হাতে।'],['Child\'s Pose','শিশু আসন','Kneel and fold forward, arms long, forehead down. Rest.','হাঁটু গেড়ে সামনে ঝুঁকো, হাত লম্বা, কপাল নিচে। বিশ্রাম নাও।']]),
+E('yog2','yoga','sequence','Surya Namaskar (Sun Salutation)','সূর্য নমস্কার','Intermediate','মাঝারি',{per:15},['Flow through 12 classic poses, one breath per move. Two rounds make a full practice.'],['১২টি ধ্রুপদি পোজের ফ্লো — প্রতি মুভে এক শ্বাস। দুই রাউন্ডে পূর্ণ অভ্যাস।'],[['Pranamasana (Prayer)','প্রণামাসন','Stand tall, palms together at the chest.','সোজা দাঁড়াও, হাত জোড় করে বুকে।'],['Hasta Uttanasana (Arms Up)','হস্ত উত্তানাসন','Inhale, raise arms and arch gently back.','শ্বাস নিয়ে হাত তুলে হালকা পেছনে ঝুঁকো।'],['Uttanasana (Fold)','উত্তানাসন','Exhale and fold forward over your legs.','শ্বাস ছেড়ে পায়ের উপর সামনে ঝুঁকো।'],['Ashwa Sanchalanasana (Lunge)','অশ্ব সঞ্চালনাসন','Step the right leg back, look up.','ডান পা পেছনে ফেলে উপরে তাকাও।'],['Dandasana (Plank)','দণ্ডাসন','Both legs back, body in one straight line.','দুই পা পেছনে, শরীর এক সরলরেখায়।'],['Ashtanga Namaskara','অষ্টাঙ্গ নমস্কার','Lower knees, chest and chin to the floor.','হাঁটু, বুক ও চিবুক মেঝেতে নামাও।'],['Bhujangasana (Cobra)','ভুজঙ্গাসন','Slide forward and lift the chest, elbows soft.','সামনে সরে বুক তোলো, কনুই নরম।'],['Parvatasana (Mountain)','পর্বতাসন','Hips up into an inverted V.','নিতম্ব তুলে উল্টো V আকারে যাও।'],['Ashwa Sanchalanasana (Lunge)','অশ্ব সঞ্চালনাসন','Step the right foot forward between the hands.','ডান পা দুই হাতের মাঝে সামনে আনো।'],['Uttanasana (Fold)','উত্তানাসন','Both feet together, fold forward.','দুই পা জোড়া করে সামনে ঝুঁকো।'],['Hasta Uttanasana (Arms Up)','হস্ত উত্তানাসন','Rise up, arms overhead, gentle back arch.','উঠে হাত মাথার উপরে, হালকা পেছনে ঝুঁকো।'],['Tadasana (Stand)','তাড়াসন','Return to standing, palms at the chest.','দাঁড়িয়ে ফিরে এসো, হাত বুকে জোড়।']]),
+E('yog3','yoga','sequence','Evening Stretch Flow','সন্ধ্যার স্ট্রেচ ফ্লো','Beginner','শিক্ষানবিশ',{per:30},['Slow evening stretches to release the day. Breathe out into each stretch.'],['দিনের ক্লান্তি ছাড়াতে ধীর সন্ধ্যার স্ট্রেচ। প্রতি স্ট্রেচে শ্বাস ছাড়ো।'],[['Neck Release','ঘাড় ছাড়ানো','Ear to shoulder, hold each side, shoulders down.','কান কাঁধের দিকে, দুই পাশে ধরে রাখো, কাঁধ নিচে।'],['Seated Twist','বসে মোচড়','Sit tall, twist gently to each side, hold and breathe.','সোজা বসে দুই পাশে আলতো মোচড় দিয়ে ধরে শ্বাস নাও।'],['Butterfly','প্রজাপতি আসন','Soles together, knees wide, fold forward slightly.','পায়ের তলা জোড়া, হাঁটু ফাঁক, হালকা সামনে ঝুঁকো।'],['Figure-Four','ফিগার-ফোর','Lie back, ankle over opposite knee, pull the leg in gently.','শুয়ে এক পায়ের গোড়ালি অন্য হাঁটুতে, পা আলতো টানো।'],['Legs Up the Wall','দেয়ালে পা','Lie down with legs resting up a wall. Deep slow breaths.','শুয়ে পা দেয়ালে তুলে রাখো। ধীর গভীর শ্বাস।'],['Savasana','শবাসন','Lie flat, arms loose, let the whole body go heavy.','চিত হয়ে শুয়ে হাত ছেড়ে দাও, পুরো শরীর ভারী ছেড়ে দাও।']])
+];
+EXLIB.push(E('kegel','gym','timer','Pelvic Floor — Kegel','পেলভিক ফ্লোর — কেগেল','Beginner','শিক্ষানবিশ',{secs:60},['Empty your bladder first. Sit or lie comfortably.','Squeeze the muscles that stop urine flow — hold 5 seconds.','Release fully for 5 seconds. That is one rep.','Keep breathing normally; belly, thighs and buttocks stay relaxed.','Repeat for the full minute. Aim for 3 rounds a day.'],['আগে প্রস্রাব করে নাও। আরাম করে বসো বা শোও।','প্রস্রাব আটকাতে যে পেশি লাগে তা চেপে ধরো — ৫ সেকেন্ড।','পুরোপুরি ছাড়ো ৫ সেকেন্ড। এটাই এক রেপ।','স্বাভাবিক শ্বাস নাও; পেট, উরু ও নিতম্ব শিথিল রাখো।','পুরো এক মিনিট চালিয়ে যাও। দিনে ৩ রাউন্ড লক্ষ্য রাখো।']));
+EXLIB.push(E('yog4','yoga','sequence','Period Comfort Yoga','পিরিয়ডে আরামের যোগা','Beginner','শিক্ষানবিশ',{per:40},['Very gentle flow for period days — skip anything that hurts, and rest in Child\'s Pose anytime. No inverted poses needed.'],['পিরিয়ডের দিনের জন্য খুবই নরম ফ্লো — ব্যথা লাগলে বাদ দাও, যেকোনো সময় শিশু আসনে বিশ্রাম নাও। উল্টো পোজের দরকার নেই।'],[['Child\'s Pose','শিশু আসন','Kneel wide, fold forward, arms long, forehead down. Breathe into your lower back.','হাঁটু ফাঁক করে সামনে ঝুঁকো, হাত লম্বা, কপাল নিচে। কোমরে শ্বাস পাঠাও।'],['Gentle Cat-Cow','নরম ক্যাট-কাউ','On all fours, move very slowly between arching and rounding with the breath.','চার হাতে-পায়ে শ্বাসের সঙ্গে খুব ধীরে পিঠ গোল ও ঝোলাও।'],['Butterfly','প্রজাপতি আসন','Soles together, knees wide and supported, sit tall and breathe.','পায়ের তলা জোড়া, হাঁটু ফাঁক ও সাপোর্টসহ সোজা বসে শ্বাস নাও।'],['Supine Twist','শুয়ে মোচড়','Lie back, knees bent, drop both knees to one side, then the other.','চিত হয়ে শুয়ে হাঁটু বাঁকিয়ে দুই পাশে ফেলো।'],['Legs Up the Wall','দেয়ালে পা','Legs resting up a wall, arms loose, deep slow breaths.','পা দেয়ালে তুলে হাত ছেড়ে ধীর গভীর শ্বাস নাও।'],['Deep Breathing Rest','গভীর শ্বাসে বিশ্রাম','Lie flat with a cushion under the knees. Slow 4-count breaths.','হাঁটুর নিচে কুশন রেখে চিত হয়ে শোও। ধীরে ৪-গুনতি শ্বাস নাও।']]));
+var exCatSel='general';
+function renderExercise(){
+ document.getElementById('exSub').textContent=L('Pick a category, choose a routine, and start a guided session — with a big timer, step-by-step guidance, and real phone-motion rep counting where it fits.','ক্যাটাগরি বেছে নাও, একটা রুটিন পছন্দ করো, গাইডেড সেশন শুরু করো — বড় টাইমার, ধাপে ধাপে নির্দেশ, আর যেখানে মানায় সেখানে ফোনের আসল মোশন সেন্সরে রেপ গোনা।');
+ document.getElementById('wearNote').innerHTML='📡 <b>'+L('How sensing works:','সেন্সর যেভাবে কাজ করে:')+'</b> '+L('this app uses your phone\'s motion sensor (accelerometer) during a session. Hold the phone or keep it in a pocket/armband for rep counting. Wearable / Health Connect data can\'t be read by this app version — only the phone\'s own motion sensor is used.','এই অ্যাপ সেশনের সময় ফোনের মোশন সেন্সর (accelerometer) ব্যবহার করে। রেপ গুনতে ফোন হাতে ধরো বা পকেটে/আর্মব্যান্ডে রাখো। Wearable / Health Connect ডেটা এই সংস্করণে পড়া যায় না — শুধু ফোনের নিজের মোশন সেন্সরই ব্যবহৃত হয়।');
+ document.getElementById('exCats').innerHTML=EXCATS.map(function(c){return '<button class="'+(exCatSel===c.id?'on':'')+'" onclick="exCatSel=\''+c.id+'\';renderExercise()"><span class="ic">'+c.ic+'</span>'+(LANG==='bn'?c.bn:c.en)+'</button>';}).join('');
+ var list=EXLIB.filter(function(x){return x.cat===exCatSel;});
+ document.getElementById('exListHub').innerHTML=list.map(function(x){
+  var meta=x.type==='reps'?(x.meta.reps+' '+L('reps','রেপ')+(x.meta.sets?' × '+x.meta.sets+' '+L('sets','সেট'):'')):x.type==='timer'?Math.round(x.meta.secs/60*10)/10+' '+L('min','মিনিট'):x.type==='sequence'?(x.seq.length+' '+L('moves × ','মুভ × ')+x.meta.per+'s'):x.meta.cycles+' '+L('cycles','সাইকেল');
+  var lvC=x.lvEn==='Beginner'?'#134E4A;color:#4ADE80':x.lvEn==='Intermediate'?'#3B2F0B;color:#FBBF24':'#3B1220;color:#FB7185';
+  return '<button class="exrow" onclick="startSession(\''+x.id+'\')"><div style="flex:1"><b>'+(LANG==='bn'?x.bn:x.en)+'</b><small>'+meta+' • '+(x.type==='reps'?L('Motion rep counting','মোশন রেপ গণনা'):x.type==='timer'?(x.meta.steps?L('Timer + step estimate','টাইমার + পদক্ষেপ অনুমান'):L('Guided timer','গাইডেড টাইমার')):x.type==='sequence'?L('Follow-along sequence','ফলো-অলং সিকোয়েন্স'):L('Guided breathing','গাইডেড শ্বাস'))+'</small></div><span class="lvl" style="background:'+lvC+'">'+(LANG==='bn'?x.lvBn:x.lvEn)+'</span><span style="font-size:20px">▶</span></button>';}).join('');
+}
+
+/* ================= SESSION ENGINE + MOTION SENSOR ================= */
+var SES=null;
+function fmtT(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function startSession(id){
+ var ex=null;EXLIB.forEach(function(x){if(x.id===id)ex=x;});if(!ex)return;
+ function begin(){
+  SES={ex:ex,t0:Date.now(),paused:false,pauseAt:0,elapsed:0,timer:null,reps:0,steps:0,phaseIdx:0,phaseLeft:0,total:0,done:false,
+       sensor:{got:false,mode:'checking',lastPeak:0,armed:true,lastMag:0,energy:0,lastMove:Date.now(),handler:null}};
+  if(ex.type==='timer'){SES.total=ex.meta.secs;SES.phaseLeft=ex.meta.secs;}
+  if(ex.type==='sequence'){SES.total=ex.seq.length*ex.meta.per;SES.phaseLeft=ex.meta.per;}
+  if(ex.type==='breath'){SES.total=ex.meta.cycles*ex.meta.phases.reduce(function(a,p){return a+p[0];},0);SES.phaseLeft=ex.meta.phases[0][0];}
+  if(ex.type==='reps'){SES.total=ex.meta.reps*(ex.meta.sets||1);}
+  go('session');renderSession();startSensor();
+  SES.timer=setInterval(tickSession,250);
+ }
+ if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){
+  DeviceMotionEvent.requestPermission().then(function(){begin();}).catch(function(){begin();});
+ }else begin();
+}
+function tickSession(){
+ if(!SES||SES.paused||SES.done)return;
+ var ex=SES.ex;
+ if(ex.type==='reps'){renderSession();return;}
+ SES.phaseLeft-=0.25;SES.elapsed+=0.25;
+ if(SES.phaseLeft<=0){
+  if(ex.type==='timer'){finishSession();return;}
+  if(ex.type==='sequence'){SES.phaseIdx++;if(SES.phaseIdx>=ex.seq.length){finishSession();return;}SES.phaseLeft=ex.meta.per;}
+  if(ex.type==='breath'){SES.phaseIdx++;var cyc=Math.floor(SES.phaseIdx/ex.meta.phases.length);if(cyc>=ex.meta.cycles){finishSession();return;}SES.phaseLeft=ex.meta.phases[SES.phaseIdx%ex.meta.phases.length][0];}
+ }
+ renderSession();
+}
+function curStepText(){
+ var ex=SES.ex;
+ if(ex.type==='sequence'){var m=ex.seq[SES.phaseIdx];return '<b>'+(LANG==='bn'?m[1]:m[0])+'</b><br><span style="font-size:14px;color:#CBD5E1">'+(LANG==='bn'?m[3]:m[2])+'</span>';}
+ if(ex.type==='breath'){var ph=ex.meta.phases[SES.phaseIdx%ex.meta.phases.length];return '<b style="font-size:22px">'+(LANG==='bn'?ph[2]:ph[1])+'</b><br><span style="font-size:14px;color:#CBD5E1">'+Math.ceil(SES.phaseLeft)+'s</span>';}
+ if(ex.type==='reps'){return '<b style="font-size:22px">'+SES.reps+' / '+SES.total+' '+L('reps','রেপ')+'</b><br><span style="font-size:14px;color:#CBD5E1">'+(SES.sensor.mode==='live'?L('Keep the phone on you — moving reps are counted automatically. Use +1 Rep anytime.','ফোনটা সঙ্গে রাখো — নড়াচড়ার রেপ নিজে থেকে গোনা হবে। যেকোনো সময় +1 Rep ব্যবহার করা যাবে।'):L('Use the +1 Rep button after each rep.','প্রতি রেপের পর +1 Rep বোতাম চাপো।'))+'</span>';}
+ return '<span style="font-size:14px;color:#CBD5E1">'+(LANG==='bn'?ex.stepsBn[0]:ex.stepsEn[0])+'</span>';
+}
+function renderSession(){
+ if(!SES)return;var ex=SES.ex;
+ document.getElementById('sesName').textContent=(LANG==='bn'?ex.bn:ex.en);
+ document.getElementById('sesMeta').textContent=(LANG==='bn'?ex.lvBn:ex.lvEn)+' • '+(ex.type==='reps'?L('Rep goal','রেপ লক্ষ্য'):ex.type==='breath'?L('Breathing','শ্বাস'):L('Guided session','গাইডেড সেশন'));
+ var big=document.getElementById('sesBig');
+ if(ex.type==='reps'){big.textContent=SES.reps+' / '+SES.total;}
+ else big.textContent=fmtT(SES.phaseLeft);
+ var pct=ex.type==='reps'?(SES.total?SES.reps/SES.total*100:0):(SES.total?Math.min(100,SES.elapsed/SES.total*100):0);
+ document.getElementById('sesProg').style.width=pct+'%';
+ document.getElementById('sesStep').innerHTML=curStepText();
+ document.getElementById('sesPlusBtn').style.display=(ex.type==='reps')?'inline-flex':'none';
+ document.getElementById('sesPauseBtn').textContent=SES.paused?L('▶ Resume','▶ আবার শুরু'):L('⏸ Pause','⏸ থামাও');
+ document.getElementById('backTxt').textContent=L('Back','ফিরে যাও');
+ document.getElementById('sesDoneBtn').textContent=L('✓ Done','✓ শেষ');
+ document.getElementById('sesSteps').innerHTML='<h4 style="margin:6px 0">'+L('How to do it','যেভাবে করবে')+'</h4><ol style="color:#CBD5E1;line-height:1.8;font-size:14px;margin:0;padding-left:20px">'+(LANG==='bn'?ex.stepsBn:ex.stepsEn).map(function(st){return '<li>'+st+'</li>';}).join('')+'</ol>'+(ex.meta.steps?'<p style="font-size:13px;color:var(--sky)">👣 '+L('Estimated steps (from phone motion):','অনুমিত পদক্ষেপ (ফোনের নড়াচড়া থেকে):')+' <b>'+SES.steps+'</b></p>':'');
+ renderSensorBox();
+}
+function renderSensorBox(){
+ var box=document.getElementById('sesSensor');if(!box||!SES)return;var sn=SES.sensor;var ex=SES.ex;
+ var needsSensor=(ex.type==='reps')||ex.meta.steps;
+ if(!needsSensor){box.innerHTML='🧘 '+L('This session is guided by the timer — no motion sensing needed.','এই সেশন টাইমার দিয়ে গাইড করা — মোশন সেন্সর লাগবে না।');return;}
+ if(sn.mode==='checking'){box.innerHTML='📡 '+L('Checking motion sensor… move the phone a little. Hold it in your hand or keep it in a pocket/armband so your movement can be sensed.','মোশন সেন্সর পরীক্ষা হচ্ছে… ফোনটা একটু নাড়াও। হাতে ধরো বা পকেটে/আর্মব্যান্ডে রাখো যাতে নড়াচড়া ধরা পড়ে।');return;}
+ if(sn.mode==='manual'){box.innerHTML='⚠️ '+L('Motion sensor not available on this device/browser — switched to timer + manual mode. Nothing is being faked: use the +1 Rep / Done buttons to record what you actually do.','এই ডিভাইস/ব্রাউজারে মোশন সেন্সর পাওয়া যাচ্ছে না — টাইমার + ম্যানুয়াল মোডে চলছে। কিছুই ভুয়া দেখানো হচ্ছে না: যা সত্যিই করবে তা +1 Rep / Done বোতামে রেকর্ড করো।');return;}
+ var still=(Date.now()-sn.lastMove>4000);
+ box.innerHTML='📡 '+(still?L('Sensor live — you seem still right now. Start moving!','সেন্সর চালু — এখন তুমি স্থির আছো মনে হচ্ছে। নড়াচড়া শুরু করো!'):L('Sensor live — activity detected, you are moving.','সেন্সর চালু — কার্যকলাপ ধরা পড়েছে, তুমি নড়ছো।'))+(ex.meta.steps?'<br>👣 '+L('Steps are an estimate from phone motion, not an exact count.','পদক্ষেপ ফোনের নড়াচড়া থেকে অনুমান — হুবহু গণনা নয়।'):'')+'<br><span style="color:var(--mut)">'+L('Wearable / Health Connect data can\'t be read by this app version.','Wearable / Health Connect ডেটা এই সংস্করণে পড়া যায় না।')+'</span>';
+}
+function startSensor(){
+ var ex=SES.ex;var needsSensor=(ex.type==='reps')||ex.meta.steps;
+ if(!needsSensor)return;
+ if(!window.DeviceMotionEvent){SES.sensor.mode='manual';renderSensorBox();return;}
+ var sn=SES.sensor;
+ sn.handler=function(ev){
+  var a=ev.accelerationIncludingGravity;if(!a||a.x===null||a.x===undefined)return;
+  sn.got=true;if(sn.mode==='checking')sn.mode='live';
+  var mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+  var now=Date.now();
+  if(Math.abs(mag-sn.lastMag)>0.6)sn.lastMove=now;
+  sn.lastMag=mag;
+  if(SES.paused||SES.done)return;
+  var thr=ex.meta.steps?11.2:12.8;
+  if(sn.armed&&mag>thr&&now-sn.lastPeak>(ex.meta.steps?300:380)){
+   sn.lastPeak=now;sn.armed=false;
+   if(ex.meta.steps){SES.steps++;}
+   else if(ex.type==='reps'){SES.reps++;if(SES.reps>=SES.total){finishSession();return;}}
+   renderSession();
+  }
+  if(mag<thr-1.6)sn.armed=true;
+ };
+ window.addEventListener('devicemotion',sn.handler);
+ setTimeout(function(){if(SES&&!SES.sensor.got){SES.sensor.mode='manual';renderSensorBox();}},3000);
+}
+function stopSensor(){if(SES&&SES.sensor.handler){window.removeEventListener('devicemotion',SES.sensor.handler);SES.sensor.handler=null;}}
+function manualRep(){if(!SES||SES.done)return;SES.reps++;if(SES.reps>=SES.total){finishSession();return;}renderSession();}
+function togglePause(){if(!SES)return;SES.paused=!SES.paused;renderSession();}
+function finishSession(){
+ if(!SES||SES.done)return;SES.done=true;clearInterval(SES.timer);stopSensor();
+ var ex=SES.ex;var mins=Math.max(1,Math.round((SES.elapsed||(ex.type==='reps'?ex.meta.reps*4:60))/60));
+ var d=pdata(prof().id);d.exLogs.push({date:today(),name:(LANG==='bn'?ex.bn:ex.en),mins:mins});addPoints(10);save();
+ toast(L('🎉 Session complete! +10 points, logged to your tracker.','🎉 সেশন শেষ! +10 পয়েন্ট, ট্র্যাকারে লগ হয়েছে।'));
+ SES=null;go('exercise');
+}
+function endSession(logIt){
+ if(SES){clearInterval(SES.timer);stopSensor();SES=null;}
+ go('exercise');
+}
+
+/* hook language pass + exercise render into the app render cycle */
+var _go=go;
+go=function(v){_go(v);if(v==='exercise')renderExercise();renderChromeText();applyI18n();};
+var _renderAll=renderAll;
+renderAll=function(q){_renderAll(q);renderPeriod();renderChromeText();applyI18n();};
+
+/* init */
+renderChromeText();
+if(prof()){go('home');}else{go('onboard');}
+</script>
+</body>
+</html>
